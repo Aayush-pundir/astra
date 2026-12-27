@@ -1,0 +1,45 @@
+import type { Lang } from '@/i18n/core';
+/** Common Roman-script Hindi words. Words that are also English ("me", "the", "is", "to", "us", "main") count only beside a clear one. */
+const SURE = /^(hai|hain|hun|hoon|hu|ho|tha|thi|kya|kia|kyu|kyun|kyon|kaise|kaisa|kaisi|kesa|kese|kab|kahan|kaha|kaun|kon|kis|kitna|kitni|kitne|mera|meri|mere|mujhe|muje|mujhko|mai|mein|hum|humara|tum|tumhara|aap|apka|aapka|apna|apni|apne|aaj|aj|kal|abhi|kar|karna|karu|karun|karoon|karo|kare|karta|karti|karne|kiya|raha|rahi|rahe|rahega|rahegi|hoga|hogi|honge|chahiye|chaiye|chahie|sakta|sakti|sakte|nahi|nahin|nhi|nai|mat|aur|ya|bhi|hi|toh|ko|ka|ki|ke|se|par|pe|liye|liy|wala|wali|din|hafte|hafta|mahine|mahina|saal|kaam|paisa|paise|shaadi|shadi|ghar|achha|acha|accha|bura|theek|thik|batao|bata|bolo|samjhao|samjha|kuch|kuchh|sab|yeh|ye|woh|wo|iska|uska|pichhle|pichle|agle|zyada|jyada|kam|neend|paani|khana|dost|naukri|chal|gaya|gayi|lena|dena|leni)$/, MAYBE = /^(me|main|is|to|the|us|hi|par|pe|ya|se|ho|din|sab|mat|kis|chal|kam|ye|wo|hu)$/;
+/** Which language a sentence is in. Short or unclear text gives null, so the earlier language of the conversation is kept. */
+export function detect(q: string): Lang | null {
+  const dev = (q.match(/[\u0900-\u097f]/g) ?? []).length, lat = (q.match(/[a-z]/gi) ?? []).length; if (dev && dev >= lat / 2) return 'hi'; const w = q.toLowerCase().match(/[a-z]+/g) ?? [];
+  const sure = w.filter((x) => SURE.test(x) && !MAYBE.test(x)).length, maybe = w.filter((x) => MAYBE.test(x)).length; if (dev || sure >= 2 || (sure === 1 && (maybe > 0 || w.length <= 5))) return 'hinglish'; return w.length >= 3 ? 'en' : null;
+}
+export const reply = (q: string, before: string[], choice: Lang | 'auto', ui: Lang): Lang => { if (choice !== 'auto') return choice; for (const x of [q, ...[...before].reverse()]) { const l = detect(x); if (l) return l; } return ui; };
+export const NAME: Record<Lang, string> = { en: 'English', hi: 'Hindi in Devanagari script', hinglish: 'Hinglish: natural everyday Hindi written in Roman letters, with common English words left in English' };
+/** Spelling variants folded together, for matching what a question is about. */
+export const fold = (q: string) => q.toLowerCase().replace(/([a-z])\1+/g, '$1').replace(/ph/g, 'f').replace(/w/g, 'v').replace(/z/g, 'j').replace(/ee|ii/g, 'i').replace(/oo|uu/g, 'u').replace(/([kgcjtdpbs])h/g, '$1');
+
+export interface Term { id: string; sanskrit: string; deva: string; en: string; simple: Record<Lang, string> }
+const T = (id: string, sanskrit: string, deva: string, en: string, e: string, hi: string, hing: string): Term => ({ id, sanskrit, deva, en, simple: { en: e, hi, hinglish: hing } });
+/** One meaning per word, said in three languages. Used by the glossary, the page hints and the assistant, so the meaning cannot drift. */
+export const TERMS: Term[] = [
+  T('lagna', 'Lagna', 'लग्न', 'Ascendant, rising sign', 'The sign rising in the east at your birth. Houses are counted from it.', 'जन्म के समय पूर्व दिशा में उग रही राशि। सारे भाव यहीं से गिने जाते हैं।', 'Janm ke time east mein ug rahi rashi. Saare ghar yahin se gine jaate hain.'),
+  T('rashi', 'Rashi', 'राशि', 'Zodiac sign', 'One of twelve equal parts of the sky, 30 degrees each.', 'आकाश के 12 बराबर हिस्सों में से एक, हर एक 30 अंश का।', 'Aasmaan ke 12 barabar hisson mein se ek, har ek 30 degree ka.'),
+  T('nakshatra', 'Nakshatra', 'नक्षत्र', 'Lunar mansion, birth star', 'One of 27 parts of the Moon’s path, 13°20′ each.', 'चन्द्रमा के रास्ते के 27 हिस्सों में से एक, हर एक 13°20′ का।', 'Moon ke raaste ke 27 hisson mein se ek, har ek 13°20′ ka.'),
+  T('pada', 'Pada', 'पद', 'Quarter of a star', 'A quarter of a nakshatra, 3°20′.', 'नक्षत्र का चौथा हिस्सा, 3°20′।', 'Nakshatra ka chautha hissa, 3°20′.'),
+  T('graha', 'Graha', 'ग्रह', 'Planet', 'One of nine points tradition reads: Sun, Moon, five planets, Rahu and Ketu.', 'परंपरा में देखे जाने वाले नौ बिंदु: सूर्य, चन्द्र, पाँच ग्रह, राहु और केतु।', 'Parampara ke nau points: Sun, Moon, paanch planets, Rahu aur Ketu.'),
+  T('bhava', 'Bhava', 'भाव', 'House', 'One of twelve areas of life, counted from the lagna.', 'जीवन के 12 क्षेत्रों में से एक, लग्न से गिना हुआ।', 'Zindagi ke 12 areas mein se ek, lagna se gina hua.'),
+  T('dasha', 'Dasha', 'दशा', 'Planetary period', 'A stretch of years that tradition gives to one planet.', 'वर्षों का वह समय जो परंपरा एक ग्रह को देती है।', 'Kuch saalon ka samay jo parampara ek graha ko deti hai.'),
+  T('antardasha', 'Antardasha', 'अंतर्दशा', 'Sub-period', 'A smaller period inside a main dasha.', 'मुख्य दशा के अंदर का छोटा समय।', 'Main dasha ke andar ka chhota samay.'),
+  T('gochar', 'Gochar', 'गोचर', 'Transit', 'Where planets are now, read against your birth chart.', 'ग्रह अभी कहाँ हैं, आपकी जन्म कुंडली के हिसाब से।', 'Graha abhi kahan hain, aapki janm kundli ke hisaab se.'),
+  T('yoga', 'Yoga', 'योग', 'Planet combination', 'A pattern of planets that a text names and explains. In the panchang the word means something else: one of 27 Sun and Moon sums.', 'ग्रहों का वह मेल जिसका नाम और अर्थ ग्रंथ में है। पंचांग में योग अलग चीज़ है: सूर्य और चन्द्र के जोड़ के 27 हिस्से।', 'Grahon ka woh mel jiska naam aur matlab granth mein hai. Panchang mein yoga alag cheez hai: Sun aur Moon ke jod ke 27 hisse.'),
+  T('drishti', 'Drishti', 'दृष्टि', 'Aspect', 'The houses a planet looks at. Every planet looks at the seventh from itself.', 'वे भाव जिन्हें ग्रह देखता है। हर ग्रह अपने से सातवें को देखता है।', 'Woh ghar jinhe graha dekhta hai. Har graha apne se saatve ko dekhta hai.'),
+  T('uchcha', 'Uchcha', 'उच्च', 'Exalted', 'The sign where tradition says a planet is strongest.', 'वह राशि जहाँ परंपरा ग्रह को सबसे बलवान मानती है।', 'Woh rashi jahan parampara graha ko sabse mazboot maanti hai.'),
+  T('neecha', 'Neecha', 'नीच', 'Debilitated', 'The sign opposite exaltation, where a planet is read as weak. It is not a bad omen.', 'उच्च के सामने की राशि, जहाँ ग्रह कमज़ोर माना जाता है। यह कोई अपशकुन नहीं है।', 'Uchcha ke saamne ki rashi, jahan graha kamzor maana jaata hai. Yeh koi apshakun nahi hai.'),
+  T('vakri', 'Vakri', 'वक्री', 'Retrograde', 'A planet that seems to move backwards when seen from Earth.', 'जो ग्रह पृथ्वी से देखने पर उल्टा चलता दिखे।', 'Jo graha dharti se dekhne par ulta chalta dikhe.'),
+  T('asta', 'Asta', 'अस्त', 'Combust', 'A planet too close to the Sun to be seen.', 'जो ग्रह सूर्य के इतना पास हो कि दिखाई न दे।', 'Jo graha Sun ke itna paas ho ki dikhe nahi.'),
+  T('varga', 'Varga', 'वर्ग', 'Divisional chart', 'A chart made by cutting each sign into smaller parts, such as D9 or D10.', 'हर राशि को छोटे हिस्सों में बाँटकर बनी कुंडली, जैसे D9 या D10।', 'Har rashi ko chhote hisson mein baant kar bani kundli, jaise D9 ya D10.'),
+  T('ashtakavarga', 'Ashtakavarga', 'अष्टकवर्ग', 'Point count by sign', 'A count of supporting points for each sign, 337 in all.', 'हर राशि के सहायक अंकों की गिनती, कुल 337।', 'Har rashi ke support points ki ginti, kul 337.'),
+  T('tithi', 'Tithi', 'तिथि', 'Lunar day', 'The time in which the Moon gains 12 degrees on the Sun.', 'वह समय जिसमें चन्द्रमा सूर्य से 12 अंश आगे निकलता है।', 'Woh samay jisme Moon, Sun se 12 degree aage nikalta hai.'),
+  T('sadesati', 'Sade Sati', 'साढ़ेसाती', 'Saturn near the birth Moon', 'About seven and a half years when Saturn crosses the signs around your Moon. Read as work and patience, not doom.', 'लगभग साढ़े सात साल, जब शनि आपके चन्द्र के आसपास की राशियों से गुज़रता है। इसे मेहनत और धैर्य का समय मानते हैं, विनाश का नहीं।', 'Lagbhag saadhe saat saal, jab Shani aapke Moon ke aas-paas ki rashiyon se guzarta hai. Ise mehnat aur dhairya ka samay maante hain, barbaadi ka nahi.'),
+];
+export const term = (id: string) => TERMS.find((t) => t.id === id)!;
+/** Speech in the browser. `null` where the browser has none. Some browsers send the sound to their own maker for recognition, and the page says so before the first use. */
+export const VOICE: Record<Lang, string> = { en: 'en-IN', hi: 'hi-IN', hinglish: 'hi-IN' };
+export function say(text: string, lang: Lang, speed: number, done?: () => void): boolean {
+  if (typeof speechSynthesis === 'undefined') return false; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/\[\d+\]/g, '')), code = lang === 'hinglish' ? 'en-IN' : VOICE[lang], v = speechSynthesis.getVoices(); u.lang = code; u.rate = speed; u.voice = v.find((x) => x.lang.replace('_', '-') === code) ?? v.find((x) => x.lang.startsWith(code.slice(0, 2))) ?? null; u.onend = u.onerror = () => done?.(); speechSynthesis.speak(u); return true;
+}
+interface Ear { lang: string; interimResults: boolean; onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onerror: ((e: { error: string }) => void) | null; onend: (() => void) | null; start(): void; stop(): void }
+export const ear = (): Ear | null => { const w = globalThis as unknown as { SpeechRecognition?: new () => Ear; webkitSpeechRecognition?: new () => Ear }, C = w.SpeechRecognition ?? w.webkitSpeechRecognition; return C ? new C() : null; };

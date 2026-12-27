@@ -1,0 +1,36 @@
+import Image, { type StaticImageData } from 'next/image';
+import astrologer from '@/art/scene/astrologer.webp';
+import birthtime from '@/art/scene/birthtime.webp';
+import career from '@/art/scene/career.webp';
+import dawn from '@/art/scene/dawn.webp';
+import done from '@/art/scene/done.webp';
+import evening from '@/art/scene/evening.webp';
+import family from '@/art/scene/family.webp';
+import forecasts from '@/art/scene/forecasts.webp';
+import hero from '@/art/scene/hero.webp';
+import home from '@/art/scene/home.webp';
+import inner from '@/art/scene/inner.webp';
+import journal from '@/art/scene/journal.webp';
+import learning from '@/art/scene/learning.webp';
+import learningBand from '@/art/scene/learning-band.webp';
+import money from '@/art/scene/money.webp';
+import night from '@/art/scene/night.webp';
+import nodes from '@/art/scene/nodes.webp';
+import offline from '@/art/scene/offline.webp';
+import partner from '@/art/scene/partner.webp';
+import periods from '@/art/scene/periods.webp';
+import proof from '@/art/scene/proof.webp';
+import question from '@/art/scene/question.webp';
+import search from '@/art/scene/search.webp';
+import tasks from '@/art/scene/tasks.webp';
+import timing from '@/art/scene/timing.webp';
+import timingBand from '@/art/scene/timing-band.webp';
+import transits from '@/art/scene/transits.webp';
+import transitsBand from '@/art/scene/transits-band.webp';
+import travel from '@/art/scene/travel.webp';
+const ART = { astrologer, birthtime, career, dawn, done, evening, family, forecasts, hero, home, inner, journal, learning, money, night, nodes, offline, partner, periods, proof, question, search, tasks, timing, transits, travel } satisfies Record<string, StaticImageData>;
+export type SceneName = keyof typeof ART;
+/** Wide versions for subjects whose own picture is square. */
+const BAND: Partial<Record<SceneName, StaticImageData>> = { learning: learningBand, timing: timingBand, transits: transitsBand };
+/** Decoration only: it carries no meaning, so it is hidden from screen readers. Pictures from the Muse kits. `astrologer`, `dawn`, `evening`, `night` and `hero` are wide: use them as a band. */
+export const Scene = ({ name, size = 'small' }: { name: SceneName; size?: 'small' | 'band' }) => <Image src={(size === 'band' && BAND[name]) || ART[name]} alt="" className={`scene scene-${size}`} sizes={size === 'band' ? '(max-width: 760px) 100vw, 900px' : '96px'} />;

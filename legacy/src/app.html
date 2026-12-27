@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Grahika 2027</title>
+<meta name="claude:search" content="A Vedic astrology daily guide and 2027 life planner with a 3D sky. Enter birth details to get a daily reading with reasons and sources, best hours, a turnable 3D map of the nine grahas, a year calendar, goals with best dates, a journal, and a chat that answers questions from the chart. Dark night-sky look.">
+<style>
+:root{--bg:#0e0a1c;--card:rgba(38,29,66,.72);--line:rgba(180,160,255,.16);--ink:#f3eefc;--dim:#a99fc4;--gold:#f0cf7a;--rose:#e79ac0;--sky:#93c5f0;--mint:#8fdcb4;--bad:#e8807f;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 70% -10%,#3b2668 0,transparent 55%),radial-gradient(ellipse at 0 90%,#2a1c4a 0,transparent 50%),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:18px 18px 6px}
+.logo{font:italic 26px var(--serif);color:var(--gold)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+button,input,select{font:inherit;color:inherit}
+button{background:transparent;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;transition:.2s}
+button:hover{border-color:var(--gold)}
+button.on,button.primary{background:var(--gold);color:#1c1233;border-color:var(--gold);font-weight:600}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+input,select{background:rgba(10,7,22,.6);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;color-scheme:dark}
+label{display:block;font-size:12px;color:var(--dim);margin-bottom:4px}
+main{max-width:1120px;margin:0 auto;padding:12px 18px 60px;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font:400 34px/1.15 var(--serif);margin:14px 0 4px}
+h2{font:400 21px var(--serif);margin-bottom:8px}
+.sub,.small{color:var(--dim)}.small{font-size:12.5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.wide{grid-column:1/-1}
+@media(min-width:1010px){.span2{grid-column:span 2}.four{grid-template-columns:repeat(4,1fr)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.big{font:400 58px/1 var(--serif);color:var(--gold)}
+.bar{height:7px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--dim);font-weight:400;font-size:12px}
+.li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.months{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal button{padding:0;aspect-ratio:1;border-radius:6px;font-size:11px;border:0}
+.cal button.sel{outline:2px solid var(--ink)}
+svg{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto}
+.form{max-width:520px;margin:30px auto}
+.form .f{margin-bottom:12px}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--dim);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{padding-top:env(safe-area-inset-top)}
+[hidden]{display:none!important}
+#skyBox{position:relative;max-width:1120px;margin:0 auto;height:44vh;min-height:300px;overflow:hidden}
+#skyBox.full{height:calc(100dvh - 150px);max-width:none}
+#skyBox canvas{display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y}
+#skyBox.full canvas{touch-action:none}
+#skyHud{position:absolute;left:0;right:0;bottom:8px;padding:0 18px;pointer-events:none}
+#skyHud>*{pointer-events:auto;max-width:560px;margin:8px auto 0;background:rgba(20,14,40,.82);backdrop-filter:blur(8px)}
+#skyInfo{padding:12px 16px}
+main{padding-bottom:110px}
+nav{position:relative}
+.hero{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+ul{list-style:none}ul li{padding:5px 0 5px 22px;position:relative}ul li:before{content:"✦";position:absolute;left:0;color:var(--gold)}ul.no li:before{content:"–";color:var(--bad)}
+summary{cursor:pointer;color:var(--gold)}details .li{font-size:13.5px}
+.pts{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.rate button{width:44px;height:44px;padding:0;font-size:20px}
+textarea{font:inherit;color:inherit;background:rgba(10,7,22,.6);border:1px solid var(--line);border-radius:14px;padding:10px 12px;width:100%;resize:none}
+#log{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;max-width:82%;padding:12px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.msg.me{align-self:flex-end;background:#4a3a86}
+#askForm{position:sticky;bottom:12px;display:flex;gap:8px;align-items:flex-end;background:rgba(20,14,40,.92);border:1px solid var(--line);border-radius:20px;padding:8px}
+#askForm textarea{border:0;background:transparent}
+a{color:var(--sky)}
+@media(max-width:720px){
+ header{padding:12px 16px 4px}h1{font-size:27px}
+ nav{position:fixed;z-index:9;left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;background:rgba(16,11,32,.96);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));scrollbar-width:none}
+ nav button{white-space:nowrap;flex:none;min-height:44px}
+ #askForm{bottom:calc(70px + env(safe-area-inset-bottom))}.msg{max-width:92%}
+ #skyBox.full{height:calc(100dvh - 135px)}#skyHud{bottom:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ Grahika</div><nav id="nav"></nav></header>
+<section id="skyBox" hidden><div id="skyHud"><div class="card" id="skyInfo" aria-live="polite" hidden></div><div class="card row" id="skyTime" style="padding:10px 14px"><button data-play aria-label="Play time">▶</button><input type="range" id="skyDay" min="-30" max="370" value="0" style="flex:1;width:auto;padding:0" aria-label="Move through time"><span id="skyDate" class="small" style="min-width:92px;text-align:right"></span></div></div></section>
+<main id="app"></main>
+<script>/*INLINE astro.js*/</script>
+<script>/*INLINE guide.js*/</script>
+<script>/*INLINE live.js*/</script>
+<script>/*INLINE sky.js*/</script>
+<script>/*INLINE app.js*/</script>
+<script>/*INLINE views.js*/</script>
+<script>/*INLINE life.js*/</script>
+<script>start();</script>
+</body>
+</html>

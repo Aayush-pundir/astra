@@ -1,0 +1,95 @@
+id,title,type,extent_read,url,accessed
+C1,"Co-Star, US App Store",vendor page,page read,https://apps.apple.com/us/app/id1264782561,2026-12-27
+C2,"The Pattern, US App Store",vendor page,page read,https://apps.apple.com/us/app/id1071085727,2026-12-27
+C3,The Pattern privacy policy,vendor page,page read,https://www.thepattern.com/privacy-policy,2026-12-27
+C4,"TimePassages, US App Store",vendor page,page read,https://apps.apple.com/us/app/timepassages-astrology/id488946918,2026-12-27
+C5,"AstroSage Kundli AI, US App Store",vendor page,page read,https://apps.apple.com/us/app/-/id824705526,2026-12-27
+C6,AstroSage privacy policy,vendor page,page read,https://www.astrosage.com/privacy-policy.asp,2026-12-27
+C7,"Drik Panchang, App Store",vendor page,page read,https://apps.apple.com/app/id1321271821,2026-12-27
+C8,ClickAstro website,vendor page,page read,https://www.clickastro.com/,2026-12-27
+C9,ClickAstro privacy policy,vendor page,page read,https://www.clickastro.com/privacy-policy,2026-12-27
+C10,"ClickAstro, US App Store",vendor page,page read,https://apps.apple.com/us/app/clickastro-horoscope/id1444986768,2026-12-27
+C11,Prokerala astrology page,vendor page,page read,https://www.prokerala.com/astrology/,2026-12-27
+C12,Prokerala API pricing,vendor page,page read,https://api.prokerala.com/pricing,2026-12-27
+C13,Prokerala API privacy policy,vendor page,page read,https://api.prokerala.com/privacy,2026-12-27
+C14,Astro.com homepage,vendor page,page read,https://www.astro.com/,2026-12-27
+C15,Astro.com privacy policy,vendor page,page read,https://www.astro.com/contact/legal_e.htm,2026-12-27
+C16,"Surfshark, astrology apps and privacy",secondary,search summary only,https://surfshark.com/research/chart/astrology-apps-privacy,2026-12-27
+A1,Swiss Ephemeris overview,official,page read,https://www.astro.com/swisseph/swephinfo_e.htm,2026-12-27
+A2,Swiss Ephemeris price page,official,page read,https://www.astro.com/swisseph/swephprice_e.htm,2026-12-27
+A3,Swiss Ephemeris programming manual,official,page partly read,https://www.astro.com/swisseph/swephprg.htm,2026-12-27
+A4,Swiss Ephemeris general documentation,official,page partly read,https://www.astro.com/swisseph/swisseph.htm,2026-12-27
+A5,JPL Horizons API,official,page read,https://ssd-api.jpl.nasa.gov/doc/horizons.html,2026-12-27
+A6,JPL Horizons manual,official,page read,https://ssd.jpl.nasa.gov/horizons/manual.html,2026-12-27
+A7,"Time zone database, theory and pragmatics",official,page read,https://data.iana.org/time-zones/theory.html,2026-12-27
+A8,Astronomy Engine README,vendor page,search summary only,https://raw.githubusercontent.com/cosinekitty/astronomy/master/README.md,2026-12-27
+A9,astronomy-engine package record,vendor page,page read,https://registry.npmjs.org/astronomy-engine/latest,2026-12-27
+A10,sweph package record,vendor page,page read,https://registry.npmjs.org/sweph/latest,2026-12-27
+A11,swisseph-wasm package record,vendor page,page read,https://registry.npmjs.org/swisseph-wasm/latest,2026-12-27
+A12,"Bhatnagar, zero point of the Indian calendar, IAU Symposium",primary,search summary only,https://resolve.cambridge.org/core/journals/symposium-international-astronomical-union/article/effect-of-the-new-equinox-definition-on-the-zeropoint-of-longitude-of-the-indian-calendar/93E5CF48518F9C350FB67FFC82E27187,2026-12-27
+A13,"Positional Astronomy Centre, Kolkata, history",official,page read,https://packolkata.imd.gov.in/history.php,2026-12-27
+A14,GNU AGPL licence text,official,search summary only,https://gnu.org/l/agpl,2026-12-27
+T1,"Brihat Parashara Hora Shastra, overview",secondary,search summary only,https://en.wikipedia.org/wiki/Brihat_Parashara_Hora_Shastra,2026-12-27
+T2,"Shyamasundara Dasa, on the authenticity of BPHS",secondary,search summary only,https://shyamasundaradasa.com/jyotish/resources/articles/bphs.html,2026-12-27
+T3,"Jaimini Sutras, B. Suryanarain Rao, 1949 scan",primary,catalogue record only,https://archive.org/details/in.ernet.dli.2015.486584,2026-12-27
+T4,"Krishnamurti Padhdhati vol. 1, scan",primary,catalogue record only,https://archive.org/details/in.ernet.dli.2015.128044,2026-12-27
+T5,"Lal Kitab 1941, scan",primary,catalogue record only,https://archive.org/details/LalKitab1941_572,2026-12-27
+T6,"Ptolemy, Tetrabiblos, tr. Robbins 1940",primary,search summary only,https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/,2026-12-27
+T7,"Vettius Valens, Anthologies, on the Riley translation",secondary,search summary only,https://roger-pearse.com/weblog/2010/12/13/the-mark-riley-translation-of-vettius-valens,2026-12-27
+T8,"Lilly, Christian Astrology, 1659 scan",primary,catalogue record only,https://archive.org/details/b30328524_0001,2026-12-27
+T9,"Phaladeepika, V. Subrahmanya Sastri, 1950 scan",primary,catalogue record only,https://archive.org/details/phaladeepika-2nd-ed.-1950-by-v-subrahmanya-sastri,2026-12-27
+T10,"Calendar Reform Committee history, scan",primary,search summary only,https://archive.org/details/HistoryOfCalendarPanchangaCommittee,2026-12-27
+T11,"Copyright Act 1957, chapter V",official,search summary only,https://copyright.gov.in/Copyright_Act_1957/chapter_v.html,2026-12-27
+T12,"Deva Keralam book 3, Santhanam, scan",primary,catalogue record only,https://archive.org/details/nbln-deva-keralam-chandra-kala-nadi-book-3-by-achyuta-o,2026-12-27
+E1,"Carlson, A double-blind test of astrology, Nature 1985",primary,search summary only,https://www.nature.com/articles/318419a0,2026-12-27
+E2,"Narlikar and others, Indian test of astrology, account",secondary,search summary only,https://thoughtnaction.antisuperstition.org/?p=616,2026-12-27
+E3,"Narlikar and others, abstract as posted",secondary,search summary only,https://groups.google.com/g/iisc-freethinkers/c/Xh9RZ8fOdp0,2026-12-27
+E4,Barnum effect,secondary,search summary only,https://en.wikipedia.org/wiki/Barnum_effect,2026-12-27
+H1,WHO physical activity fact sheet,official,page read,https://www.who.int/news-room/fact-sheets/detail/physical-activity,2026-12-27
+H2,"Adult sleep duration consensus, AASM and SRS 2015",primary,search summary only,https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/,2026-12-27
+H3,EFSA dietary reference values for water 2010,primary,search summary only,https://core.ac.uk/download/13780775.pdf,2026-12-27
+H4,National Academies water intake release 2004,official,search summary only,https://www.nationalacademies.org/news/report-sets-dietary-intake-levels-for-water-salt-and-potassium-to-maintain-health-and-reduce-chronic-disease-risk,2026-12-27
+H5,ICMR-NIN Dietary Guidelines for Indians 2024,official,could not be opened (over the reader size limit),https://nin.res.in/downloads/DGI_Booklet_English_CMYK.pdf,2026-12-27
+H6,"ICMR guideline on salt, news report",secondary,search summary only,https://www.indiatvnews.com/health/icmr-releases-dietary-guidelines-for-indians-says-restrict-salt-intake-2024-05-10-930567,2026-12-27
+H7,"Daily steps meta-analysis, Lancet Public Health 2025",primary,search summary only,https://pubmed.ncbi.nlm.nih.gov/40713949/,2026-12-27
+H8,"Time to form a habit, systematic review 2024",primary,search summary only,https://pubmed.ncbi.nlm.nih.gov/39685110/,2026-12-27
+H9,UCL summary of Lally habit study,official,search summary only,https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit,2026-12-27
+H10,MyFitnessPal use in eating disorders 2017,primary,search summary only,https://pubmed.ncbi.nlm.nih.gov/28843591/,2026-12-27
+H11,"Diet and fitness apps and disordered eating, review 2025",primary,search summary only,https://pubmed.ncbi.nlm.nih.gov/39671845/,2026-12-27
+H12,"Smartphone interventions for depression, meta-analysis",primary,search summary only,https://pmc.ncbi.nlm.nih.gov/articles/PMC5608852,2026-12-27
+H13,WHO-5 questionnaire,official,search summary only,https://cdn.who.int/media/docs/default-source/mental-health/who-5_english-original4da539d6ed4b49389e3afe47cda2326a.pdf,2026-12-27
+X1,Next.js blog,vendor page,page read,https://nextjs.org/blog,2026-12-27
+X2,next package record,vendor page,page read,https://registry.npmjs.org/next/latest,2026-12-27
+X3,three package record,vendor page,page read,https://registry.npmjs.org/three/latest,2026-12-27
+X4,@react-three/fiber package record,vendor page,page read,https://registry.npmjs.org/@react-three/fiber/latest,2026-12-27
+X5,react package record,vendor page,page read,https://registry.npmjs.org/react/latest,2026-12-27
+X6,Supabase pricing,vendor page,page read,https://supabase.com/pricing.md,2026-12-27
+X7,Supabase regions,vendor page,page read,https://supabase.com/docs/guides/platform/regions,2026-12-27
+X8,Supabase row level security guide,vendor page,page read,https://supabase.com/docs/guides/database/postgres/row-level-security,2026-12-27
+X9,Vercel Hobby plan,vendor page,page read,https://vercel.com/docs/plans/hobby,2026-12-27
+X10,"Vercel terms, Hobby use",vendor page,page partly read,https://vercel.com/legal/terms,2026-12-27
+X11,Vercel pricing,vendor page,page read,https://vercel.com/pricing,2026-12-27
+X12,Claude API pricing,vendor page,page read,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-27
+X13,Claude API and data retention,vendor page,page partly read,https://platform.claude.com/docs/en/manage-claude/api-and-data-retention,2026-12-27
+X14,"Anthropic, how long organisation data is stored",vendor page,search summary only,https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data,2026-12-27
+X15,Claude search results and citations,vendor page,search summary only,https://platform.claude.com/docs/en/build-with-claude/search-results,2026-12-27
+X16,"WebKit, web push on iPhone",vendor page,page read,https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/,2026-12-27
+X17,Google Fit and Health Connect comparison guide,official,search summary only,https://developer.android.com/health-and-fitness/health-connect/comparison-guide,2026-12-27
+X18,Health Connect FAQ,official,search summary only,https://d.android.com/guide/health-and-fitness/health-connect/frequently-asked-questions,2026-12-27
+X19,Apple Health needs a native app,secondary,search summary only,https://www.themomentum.ai/blog/do-you-need-a-mobile-app-to-access-apple-health-data,2026-12-27
+X20,Temporal browser support,secondary,search summary only,https://web-platform-dx.github.io/web-features-explorer/features/temporal,2026-12-27
+X21,WCAG 2.2 target size,official,search summary only,https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum,2026-12-27
+L1,"Digital Personal Data Protection Act 2023, Gazette text",official,relevant sections read,"https://prsindia.org/files/bills_acts/bills_parliament/2023/Digital_Personal_Data_Protection_Act,_2023.pdf",2026-12-27
+L2,"DPDP Rules 2025, SCC Online highlights",secondary,page partly read,https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/,2026-12-27
+L3,"DPDP Rules, rule 7 on breaches",secondary,search summary only,https://www.dpdpa.com/dpdparules/rule7.html,2026-12-27
+T13,"Brihat Parashara Hora Shastra, online English gloss, chapters 7 and 24 in full, 3 and 32 in part","primary, unnamed translation",relevant sections read,https://www.siva.sh/brihat-parashara-hora-shastra,2026-12-27
+T14,"Surya Siddhanta, online English gloss, chapter 9, verses 1-15","primary, unnamed translation",relevant sections read,https://www.siva.sh/surya-siddhanta/9,2026-12-27
+T15,"Brihat Parashara Hora Shastra, online English gloss, chapters 8, 29, 30, 46 to 48, 50 and 51","primary, unnamed translation",relevant sections read,https://www.siva.sh/brihat-parashara-hora-shastra,2026-12-27
+T16,"B. V. Raman, Varshaphal or the Hindu Progressed Horoscope, scan",primary,relevant sections read,https://archive.org/details/VarshaphalOrTheHinduProgressedHoroscope,2026-12-27
+T17,"Prasna Marga, tr. B. V. Raman, scan",primary,relevant sections read,https://archive.org/details/PrasnaMargaBVR,2026-12-27
+T18,"William Lilly, Christian Astrology, scan text, chapters on perfection and judgement",primary,relevant sections read,https://archive.org/details/ChristianAstrologyByWilliamLilly,2026-12-27
+T19,"Ptolemy, Tetrabiblos, book 4, tr. Robbins",primary,relevant sections read,https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/4C*.html,2026-12-27
+T20,"Vettius Valens, Anthologies, tr. Mark Riley, book 4",primary,relevant sections read,https://www.csus.edu/indiv/r/rileymt/Vettius%20Valens%20entire.pdf,2026-12-27
+T21,"Krishnamurti Padhdhati, volume I, scan text, significators",primary,relevant sections read,https://archive.org/details/in.ernet.dli.2015.128044,2026-12-27
+T22,"Brihat Samhita, tr. N. Chidambaram Iyer, 1885, scan text",primary,relevant sections read,https://archive.org/details/brihatsamhitaenglishtranslationchidambaramiyerwithappendix1885_432_w,2026-12-27
+T23,"Drik Panchang, choghadiya table",vendor page,page read,https://www.drikpanchang.com/muhurat/choghadiya.html,2026-12-27

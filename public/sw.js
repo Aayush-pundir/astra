@@ -1,0 +1,11 @@
+// Pages: network first, then the kept copy. Built files never change under one name: kept copy first. Personal records never pass through here.
+const KEEP = 'astra-5', PAGES = ['/', '/insights', '/sky', '/charts', '/moon-sign', '/timeline', '/systems', '/work', '/days', '/direction', '/learn', '/money', '/vault', '/notes', '/people', '/trips', '/health', '/inbox', '/forecasts', '/study', '/library', '/calendar', '/astrologer', '/timing', '/birthtime', '/prashna', '/muhurta', '/match', '/proof', '/lessons', '/log', '/journal', '/ask', '/patterns', '/settings', '/welcome', ...['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'].map((p) => `/planets/${p}`)];
+async function page(cache, path) { const r = await fetch(path); if (!r.ok) return; await cache.put(path, r.clone()); const files = [...(await r.text()).matchAll(/\/_next\/static\/[^"'\\ )]+/g)].map((m) => m[0]); await Promise.allSettled([...new Set(files)].map(async (f) => { if (!(await cache.match(f))) await cache.add(f); })); }
+addEventListener('install', (e) => e.waitUntil(caches.open(KEEP).then((c) => Promise.allSettled(PAGES.map((p) => page(c, p)))).then(() => skipWaiting())));
+addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== KEEP).map((k) => caches.delete(k)))).then(() => clients.claim())));
+addEventListener('message', (e) => e.waitUntil(caches.open(KEEP).then((c) => Promise.allSettled((Array.isArray(e.data) ? e.data : []).filter((u) => new URL(u).origin === location.origin && /^\/_next\/(static|image)/.test(new URL(u).pathname)).map(async (u) => { if (!(await c.match(u))) await c.add(u); })))));
+addEventListener('fetch', (e) => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/')) return;
+  if (/^\/_next\/(static|image)/.test(u.pathname)) e.respondWith(caches.open(KEEP).then(async (c) => (await c.match(e.request)) ?? fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r; })));
+  else if (e.request.mode === 'navigate') e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const k = r.clone(); caches.open(KEEP).then((c) => c.put(u.pathname, k)); } return r; }).catch(async () => (await caches.match(u.pathname)) ?? (await caches.match('/')) ?? Response.error()));
+});

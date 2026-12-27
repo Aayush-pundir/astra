@@ -1,0 +1,63 @@
+import { createRoot } from 'react-dom/client';
+import { useEffect } from 'react';
+import { ChartsPage } from '@/components/Charts';
+import { DaysPage } from '@/components/Day';
+import { WorkPage } from '@/components/Work';
+import { ChatPage } from '@/components/Chat';
+import { InsightsPage } from '@/components/Insights';
+import { JournalPage } from '@/components/Journal';
+import { LogPage } from '@/components/LogPanel';
+import { SkyPage } from '@/components/Observatory';
+import { MoonSignPage } from '@/components/MoonSign';
+import { PatternsPage } from '@/components/Patterns';
+import { PlanetPage } from '@/components/Planet';
+import { SettingsPage } from '@/components/Settings';
+import { Shell } from '@/components/Shell';
+import { SystemsPage, TimelinePage } from '@/components/Timeline';
+import { TodayPage } from '@/components/Today';
+import { WelcomePage } from '@/components/Welcome';
+import { DirectionPage } from '@/components/Direction';
+import { LearnPage } from '@/components/Learn';
+import { MoneyPage } from '@/components/Money';
+import { VaultPage } from '@/components/Vault';
+import { NotesPage } from '@/components/Notes';
+import { PeoplePage } from '@/components/People';
+import { TripsPage } from '@/components/Trips';
+import { HealthPage } from '@/components/Health';
+import { InboxPage } from '@/components/Inbox';
+import { ForecastsPage } from '@/components/Forecasts';
+import { StudyPage } from '@/components/Study';
+import { LibraryPage } from '@/components/Library';
+import { CalendarPage } from '@/components/Calendar';
+import { AstrologerPage } from '@/components/Astrologer';
+import { TimingPage } from '@/components/Timing';
+import { BirthTimePage } from '@/components/BirthTime';
+import { PrashnaPage } from '@/components/Prashna';
+import { MuhurtaPage } from '@/components/Muhurta';
+import { MatchPage } from '@/components/Match';
+import { ProofPage } from '@/components/Proof';
+import { LessonsPage } from '@/components/Lessons';
+import { AppProvider } from '@/lib/app';
+import { GRAHAS } from '@/lib/astro';
+import { usePathname } from './shims';
+const PAGES: Record<string, () => React.ReactNode> = { '/': TodayPage, '/insights': InsightsPage, '/charts': ChartsPage, '/moon-sign': MoonSignPage, '/sky': SkyPage, '/timeline': TimelinePage, '/systems': SystemsPage, '/work': WorkPage, '/days': DaysPage, '/direction': DirectionPage, '/learn': LearnPage, '/money': MoneyPage, '/vault': VaultPage, '/notes': NotesPage, '/people': PeoplePage, '/trips': TripsPage, '/health': HealthPage, '/inbox': InboxPage, '/forecasts': ForecastsPage, '/study': StudyPage, '/library': LibraryPage, '/calendar': CalendarPage, '/astrologer': AstrologerPage, '/timing': TimingPage, '/birthtime': BirthTimePage, '/prashna': PrashnaPage, '/muhurta': MuhurtaPage, '/match': MatchPage, '/proof': ProofPage, '/lessons': LessonsPage, '/log': LogPage, '/journal': JournalPage, '/ask': ChatPage, '/patterns': PatternsPage, '/settings': SettingsPage, '/welcome': WelcomePage };
+function Page() {
+  const path = usePathname(), id = path.startsWith('/planets/') ? GRAHAS.find((g) => g.toLowerCase() === path.slice(9)) : undefined, Here = PAGES[path] ?? TodayPage;
+  useEffect(() => { scrollTo(0, 0); }, [path]);
+  return id ? <PlanetPage key={id} id={id} /> : <Here key={path} />;
+}
+// A new version of the page reloads it. Text that was typed but not saved is put back.
+type Draft = { hash: string; fields: [string, string][] };
+const hot = (window as unknown as { claude?: { hot?: { snapshot(f: () => Draft): void; ready?(f: (d: Partial<Draft>) => void): void } } }).claude?.hot, typed = new Set<string>();
+const field = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
+addEventListener('input', (e) => {
+  const t = e.target as HTMLInputElement;
+  if (!t.id || !(t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && /^(text|number|date|time)$/.test(t.type)))) return;
+  typed.add(t.id); hot?.snapshot(() => ({ hash: location.hash, fields: [...typed].flatMap((id) => { const f = field(id); return f?.value ? [[id, f.value] as [string, string]] : []; }) }));
+}, true);
+hot?.ready?.((d) => {
+  if (!d?.fields?.length || d.hash !== location.hash) return; const left = new Map(d.fields), end = Date.now() + 20000;
+  const put = () => { for (const [id, value] of left) { const f = field(id); if (!f) continue; left.delete(id); if (f.value) continue; Object.getOwnPropertyDescriptor(Object.getPrototypeOf(f), 'value')!.set!.call(f, value); f.dispatchEvent(new Event('input', { bubbles: true })); } if (left.size && Date.now() < end) setTimeout(put, 250); };
+  put();
+});
+createRoot(document.getElementById('astra')!).render(<AppProvider><Shell><Page /></Shell></AppProvider>);

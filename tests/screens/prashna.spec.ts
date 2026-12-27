@@ -1,0 +1,24 @@
+import AxeBuilder from '@axe-core/playwright'; import { expect, test, type Page } from '@playwright/test';
+const go = async (page: Page, path: string) => { await page.goto(path); await page.waitForFunction(() => !document.querySelector('main')?.textContent?.includes('Loading the ephemeris')); };
+const fit = async (page: Page) => { expect.soft(await page.evaluate(() => Math.max(document.documentElement.scrollWidth, ...[...document.querySelectorAll('main *')].filter((e) => !e.closest('.scroll,.sr,.space') && !(e instanceof SVGElement && e.ownerSVGElement)).map((e) => e.getBoundingClientRect().right))) - page.viewportSize()!.width, 'sideways overflow').toBeLessThanOrEqual(0); const a = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze(); expect.soft(a.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target).join(' | ')}`)).toEqual([]); };
+test.beforeEach(async ({ page }) => { await page.clock.install({ time: new Date('2026-12-28T10:30:00+05:30') }); });
+test('a question gets three separate answers, once', async ({ page }) => {
+  await go(page, '/prashna'); const q = page.getByLabel('One clear question'), ask = page.getByRole('button', { name: 'Ask now' }); await expect(ask).toBeDisabled();
+  await q.fill('Which stock should I buy now?'); await ask.click(); await expect(page.getByText('This one is not for a chart.')).toBeVisible(); await expect(page.getByText('No questions yet')).toBeVisible();
+  await q.fill('Will I get this job by March?'); await page.getByLabel(/^A number from 1 to 249/).fill('300'); await expect(page.getByText('Use a whole number from 1 to 249.')).toBeVisible(); await expect(ask).toBeDisabled(); await page.getByLabel(/^A number from 1 to 249/).fill('45'); await ask.click();
+  for (const h of [/^Vedic prasna/, /^KP/, /^Western horary/]) await expect(page.getByRole('heading', { level: 3, name: h })).toBeVisible(); await expect(page.getByText('Number 45.')).toBeVisible(); await fit(page);
+  await q.fill('will i get this job by march'); await ask.click(); await expect(page.getByText('You asked this already')).toBeVisible(); await expect(page.getByRole('button', { name: /^Delete ?, Will I get/ })).toHaveCount(1);
+  await page.reload(); await expect(page.getByRole('button', { name: /^Delete ?, Will I get/ })).toBeVisible(); await page.getByRole('button', { name: /^Show ?, Will I get/ }).click(); await expect(page.getByRole('heading', { name: 'What each custom says' })).toBeVisible();
+  await page.clock.setSystemTime(new Date('2026-12-30T10:30:00+05:30')); await page.reload(); await page.getByRole('button', { name: /^It happened/ }).click(); await expect(page.getByRole('button', { name: /^Change answer/ })).toBeVisible(); await page.getByRole('button', { name: /^Delete ?, Will I get/ }).click(); await expect(page.getByText('No questions yet')).toBeVisible();
+});
+test('times are ranked and added only on a click', async ({ page }) => {
+  await go(page, '/muhurta'); await page.getByLabel('How many days, 1 to 31').fill('40'); await expect(page.getByRole('button', { name: 'Look for times' })).toBeDisabled(); await page.getByLabel('How many days, 1 to 31').fill('3'); await page.getByRole('button', { name: 'Look for times' }).click();
+  await expect(page.getByRole('heading', { name: 'Times with the most rules met' })).toBeVisible({ timeout: 20000 }); await expect(page.getByRole('region', { name: 'Choghadiya that day' }).last().getByRole('row')).toHaveCount(17); await page.getByText('Reasons on both sides').first().click(); await fit(page); await expect(page.locator('main')).not.toContainText(/lucky/i);
+  const n = await page.getByRole('button', { name: /^Add to my calendar/ }).count(); expect(n).toBeGreaterThan(0); await page.getByRole('button', { name: /^Add to my calendar/ }).first().click(); await expect(page.getByText('Added to your calendar.')).toBeVisible();
+  await go(page, '/calendar'); const days = page.getByRole('group', { name: 'Days' }).getByRole('button', { name: /1 noted/ }); await expect(days).toHaveCount(1);
+});
+test('two charts need a yes and leave nothing behind', async ({ page }) => {
+  await go(page, '/match'); await expect(page.getByLabel('Date of birth')).toHaveCount(0); await page.getByRole('switch', { name: /They agreed/ }).click(); await page.getByLabel('Name (optional)').fill('Asha'); await page.getByLabel('Date of birth').fill('1992-06-15'); await page.getByLabel('Town or city of birth').fill('New Delhi'); await page.getByRole('button', { name: 'Compare' }).click();
+  await expect(page.getByText('You and Asha.')).toBeVisible(); await expect(page.getByText('Nadi', { exact: true })).toBeVisible(); await expect(page.getByText(/The Moon is left out/)).toBeVisible(); await fit(page);
+  await go(page, '/people'); await expect(page.getByText('Asha')).toHaveCount(0); await go(page, '/match'); await expect(page.getByText('You and Asha.')).toHaveCount(0);
+});

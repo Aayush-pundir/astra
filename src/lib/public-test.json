@@ -1,0 +1,224 @@
+[
+ {
+  "kind": "m",
+  "records": 60659,
+  "people": 53463,
+  "rows": [
+   {
+    "rule": "Jupiter in a good place from the Moon",
+    "holds": false,
+    "look": {
+     "n": 20989,
+     "seen": 41.61,
+     "chance": 41.67,
+     "p": 0.915
+    },
+    "check": {
+     "n": 8958,
+     "seen": 41.17,
+     "chance": 41.71,
+     "p": 0.289
+    }
+   },
+   {
+    "rule": "Saturn in a good place from the Moon",
+    "holds": false,
+    "look": {
+     "n": 20989,
+     "seen": 25.1,
+     "chance": 24.95,
+     "p": 0.652
+    },
+    "check": {
+     "n": 8958,
+     "seen": 25.46,
+     "chance": 25.01,
+     "p": 0.363
+    }
+   },
+   {
+    "rule": "Sade Sati",
+    "holds": false,
+    "look": {
+     "n": 20989,
+     "seen": 24.93,
+     "chance": 25.01,
+     "p": 0.771
+    },
+    "check": {
+     "n": 8958,
+     "seen": 24.43,
+     "chance": 24.69,
+     "p": 0.498
+    }
+   },
+   {
+    "rule": "Jupiter in or looking at the 7th from the Moon",
+    "holds": false,
+    "look": {
+     "n": 20989,
+     "seen": 33.15,
+     "chance": 33.34,
+     "p": 0.562
+    },
+    "check": {
+     "n": 8958,
+     "seen": 33.66,
+     "chance": 33.44,
+     "p": 0.662
+    }
+   },
+   {
+    "rule": "Jupiter in a soft aspect",
+    "holds": false,
+    "look": {
+     "n": 37493,
+     "seen": 8.37,
+     "chance": 8.35,
+     "p": 0.871
+    },
+    "check": {
+     "n": 15970,
+     "seen": 8.49,
+     "chance": 8.34,
+     "p": 0.498
+    }
+   },
+   {
+    "rule": "Saturn in a hard aspect",
+    "holds": false,
+    "look": {
+     "n": 37493,
+     "seen": 6.43,
+     "chance": 6.66,
+     "p": 0.09
+    },
+    "check": {
+     "n": 15970,
+     "seen": 6.23,
+     "chance": 6.65,
+     "p": 0.055
+    }
+   },
+   {
+    "rule": "Personal year number",
+    "holds": false,
+    "look": {
+     "n": 37493,
+     "seen": 22.28,
+     "chance": 22.23,
+     "p": 0.756
+    },
+    "check": {
+     "n": 15970,
+     "seen": 22.71,
+     "chance": 22.26,
+     "p": 0.214
+    }
+   }
+  ]
+ },
+ {
+  "kind": "o",
+  "records": 643344,
+  "people": 223927,
+  "rows": [
+   {
+    "rule": "Jupiter in a good place from the Moon",
+    "holds": false,
+    "look": {
+     "n": 88504,
+     "seen": 41.41,
+     "chance": 41.68,
+     "p": 0.095
+    },
+    "check": {
+     "n": 37297,
+     "seen": 41.27,
+     "chance": 41.62,
+     "p": 0.274
+    }
+   },
+   {
+    "rule": "Saturn in a good place from the Moon",
+    "holds": false,
+    "look": {
+     "n": 88504,
+     "seen": 24.84,
+     "chance": 25.02,
+     "p": 0.199
+    },
+    "check": {
+     "n": 37297,
+     "seen": 24.7,
+     "chance": 25.03,
+     "p": 0.159
+    }
+   },
+   {
+    "rule": "Sade Sati",
+    "holds": false,
+    "look": {
+     "n": 88504,
+     "seen": 25.19,
+     "chance": 24.95,
+     "p": 0.104
+    },
+    "check": {
+     "n": 37297,
+     "seen": 25.02,
+     "chance": 25.03,
+     "p": 0.96
+    }
+   },
+   {
+    "rule": "Jupiter in a soft aspect",
+    "holds": false,
+    "look": {
+     "n": 157318,
+     "seen": 8.35,
+     "chance": 8.35,
+     "p": 0.975
+    },
+    "check": {
+     "n": 66609,
+     "seen": 8.39,
+     "chance": 8.35,
+     "p": 0.716
+    }
+   },
+   {
+    "rule": "Saturn in a hard aspect",
+    "holds": false,
+    "look": {
+     "n": 157318,
+     "seen": 6.68,
+     "chance": 6.67,
+     "p": 0.915
+    },
+    "check": {
+     "n": 66609,
+     "seen": 6.63,
+     "chance": 6.67,
+     "p": 0.701
+    }
+   },
+   {
+    "rule": "Personal year number",
+    "holds": false,
+    "look": {
+     "n": 157318,
+     "seen": 22.3,
+     "chance": 22.21,
+     "p": 0.408
+    },
+    "check": {
+     "n": 66609,
+     "seen": 22.27,
+     "chance": 22.2,
+     "p": 0.706
+    }
+   }
+  ]
+ }
+]
