@@ -5,6 +5,7 @@ import { Button, KindTag, Plate, Skeleton, StateNote } from '@/components/ui';
 import { GRAHAS } from '@/lib/astro';
 export const metadata: Metadata = { title: 'Components' };
 const COLOURS = [['bg', 'Background'], ['panel', 'Panel'], ['text', 'Text'], ['muted', 'Muted text'], ['gold', 'Gold'], ['violet', 'Violet, shapes'], ['violet-text', 'Violet, text'], ['blue', 'Blue'], ['good', 'Supports'], ['care', 'Take care'], ['bad', 'Error']];
+/** A workshop page for the people who build Astra. The name page.dev.tsx keeps it out of the built app, see next.config.ts. */
 export default function Design() {
   return (
     <div className="page"><h1>Components</h1><p className="lead">Every shared piece, in every state.</p>

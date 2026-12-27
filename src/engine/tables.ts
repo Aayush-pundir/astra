@@ -19,6 +19,8 @@ export const GOOD: Record<string, Record<number, number>> = {
   };
 export const EXEMPT: Record<string, string> = { Sun: 'Saturn', Saturn: 'Sun', Moon: 'Mercury', Mercury: 'Moon' };
 export const VERSE: Record<string, string> = { Sun:'9-11', Moon:'12', Mars:'13-16', Mercury:'17', Jupiter:'18-20', Venus:'21', Saturn:'22-23', Rahu:'24', Ketu:'2' };
+/** The text gives Ketu no lines of its own: verse 2 only says that the nodes are like the Sun. */
+export const cite26 = (g: string) => (g === 'Ketu' ? 'Our own wording. Phaladeepika 26, v2 only likens Ketu to the Sun.' : `Phaladeepika 26, v${VERSE[g]}`);
 export const EFFECT: Record<string, string[]> = {
     Sun: ['tiring, so pace yourself','watch spending and promises','fresh position, confidence and health','rest and home need care','the mind is restless, avoid arguments','obstacles clear, rivals step back','travel and strain, stay humble','keep clear of quarrels with authority','pride can cost you, keep a low profile','a big task gets completed','recognition and gains','expenses and friction with friends'],
     Moon: ['a fresh, fortunate start','money slips easily, hold back','efforts succeed','unease, stay close to home','low mood, be kind to yourself','health and energy recover','happiness with people','surprises, keep plans flexible','tiredness, slow down','wishes get fulfilled at work','joy and gains','spending and rest'],

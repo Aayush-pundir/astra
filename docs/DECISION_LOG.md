@@ -8,15 +8,15 @@
 | D4 | 2026-12-27 | Catalogue lists records, all marked not reviewed | Master prompt, rule 1 | Accepted |
 | D5 | 2026-12-27 | Next.js, Supabase in Mumbai, Vercel | `SYSTEM_ARCHITECTURE.md` | Accepted by the user |
 | D6 | 2026-12-27 | Swiss Ephemeris under AGPL, behind an adapter | Precision; free for an open personal project | Accepted by the user |
-| D7 | 2026-12-27 | Astronomy Engine as test cross-check | Independent method, MIT | In use, chosen by Claude while the user was asleep |
+| D7 | 2026-12-27 | Astronomy Engine as test cross-check | Independent method, MIT | In use, chosen by Claude |
 | D8 | 2026-12-27 | Sonnet 5.6 to start; evaluation decides | Cost | Replaced by D16 |
-| D9 | 2026-12-27 | No embeddings at first | Small, structured library | In use, chosen by Claude while the user was asleep |
-| D10 | 2026-12-27 | No calorie counting by default | Link with eating disorder symptoms | In use, chosen by Claude while the user was asleep |
-| D11 | 2026-12-27 | Self-test rules fixed before data | Prevents hindsight | In use, chosen by Claude while the user was asleep |
-| D12 | 2026-12-27 | Web only; no Apple Health or Health Connect | They need native apps | In use, chosen by Claude while the user was asleep |
-| D13 | 2026-12-27 | Adults only, one user | Privacy law and safety | In use, chosen by Claude while the user was asleep |
+| D9 | 2026-12-27 | No embeddings at first | Small, structured library | In use, chosen by Claude |
+| D10 | 2026-12-27 | No calorie counting by default | Link with eating disorder symptoms | In use, chosen by Claude |
+| D11 | 2026-12-27 | Self-test rules fixed before data | Prevents hindsight | In use, chosen by Claude |
+| D12 | 2026-12-27 | Web only; no Apple Health or Health Connect | They need native apps | In use, chosen by Claude |
+| D13 | 2026-12-27 | Adults only, one user | Privacy law and safety | In use, chosen by Claude |
 | D14 | 2026-12-27 | ASTRA package sets the visual direction; stored unchanged | Supplied by the user | Accepted |
-| D15 | 2026-12-27 | One palette and one selection timeline from the conflicting specs | `DESIGN_SYSTEM.md` | In use, chosen by Claude while the user was asleep |
+| D15 | 2026-12-27 | One palette and one selection timeline from the conflicting specs | `DESIGN_SYSTEM.md` | In use, chosen by Claude |
 | D16 | 2026-12-27 | No API key. Chat uses the user's Claude subscription: inside claude.ai, or on this Mac through the `claude` command | The user's instruction | Accepted by the user |
 | D17 | 2026-12-27 | A publicly hosted copy has no chat | A subscription must not be shared through a public server | In use |
 | D18 | 2026-12-27 | Swiss Ephemeris runs on the device as WebAssembly, not on a server | Works offline, birth details never leave the device, no server cost | In use |
@@ -50,3 +50,9 @@
 | D46 | 2026-12-27 | Wikidata is used only for totals. The plan was written before any result was seen | Honest test, no names kept | In use |
 | D47 | 2026-12-27 | The phone compass turns the sky map only. It is asked for on a press, read only on that map, and never saved | Privacy, and a compass has no part in any rule used here | In use |
 | D48 | 2026-12-27 | Pictures come from the second Muse kit, shrunk; one silent film on the welcome page only, never in calm mode | Speed and calm | In use |
+| D49 | 2026-12-27 | All timing methods were tested on births with a recorded time, and none beat chance. The methods stay as tradition, and the app and the chat say so where dates are shown | The user asked for the remaining tests; the result is shown whatever it is | In use |
+| D50 | 2026-12-27 | The public GitHub copy (Aayush-pundir/astra) is a clean copy without the history, the briefs or personal details. It is updated only when the user asks | The commit history holds an email address | In use |
+| D51 | 2026-12-27 | Laghu Parashari [T25] decides what a period planet becomes for each rising sign, and how a sub-period works inside a main period. Rules version is now 2. Chapter 3 (time of death) is left out | The user asked for the classical books to be read and used. These rules change only whether a period is called helping or straining, not when it points at a subject, so the public timing test still applies. The helping and straining label itself has never been tested | In use |
+| D52 | 2026-12-27 | Rules from Phaladeepika, Jataka Parijata, Brihat Jataka and Saravali were added where the condition is exact. Four rules were corrected: the Sun and the Moon are free of the fault of the 8th lord; a harsh planet in or looking at its own house helps; a blocked transit of Jupiter or Saturn is no longer called helping; a rising-sign lord that also rules the 6th is no longer counted against | The books contradict the old code there, and Astra disagreed with itself on the first | In use |
+| D53 | 2026-12-27 | From the AstroSage and AstroTalk notes Astra takes clear names, subjects first and the answer first. It does not take paid minutes, wallets, remedies for sale, fear wording or ratings shown as accuracy | The user's own rules | In use |
+| D54 | 2026-12-27 | Today shows the reading, the key times and the running period first; tasks are folded below. The tabs are Today, Kundli, Sky, Timing and Ask. Old addresses still open their own pages. The sample label stays and cannot be closed | The user's clarity package. Invented data must always be marked | In use |

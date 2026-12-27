@@ -1,0 +1,1057 @@
+{
+ "timed": [
+  {
+   "kind": "wedding",
+   "people": 311,
+   "rows": [
+    {
+     "rule": "Vimshottari dasha",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 29.1,
+      "chance": 32.7,
+      "p": 0.251
+     },
+     "check": {
+      "n": 105,
+      "seen": 28.6,
+      "chance": 31.3,
+      "p": 0.504
+     }
+    },
+    {
+     "rule": "Jupiter and Saturn together",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 12.6,
+      "chance": 11.2,
+      "p": 0.472
+     },
+     "check": {
+      "n": 105,
+      "seen": 10.5,
+      "chance": 11.4,
+      "p": 0.745
+     }
+    },
+    {
+     "rule": "Chara dasha",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 23.8,
+      "chance": 23.7,
+      "p": 0.989
+     },
+     "check": {
+      "n": 105,
+      "seen": 24.8,
+      "chance": 24.5,
+      "p": 0.953
+     }
+    },
+    {
+     "rule": "KP significators",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 15.5,
+      "chance": 19.1,
+      "p": 0.121
+     },
+     "check": {
+      "n": 105,
+      "seen": 13.3,
+      "chance": 19.7,
+      "p": 0.044
+     }
+    },
+    {
+     "rule": "Annual chart and Muntha",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 20.4,
+      "chance": 27.1,
+      "p": 0.026
+     },
+     "check": {
+      "n": 105,
+      "seen": 31.4,
+      "chance": 25.6,
+      "p": 0.133
+     }
+    },
+    {
+     "rule": "Yearly profection",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 6.3,
+      "chance": 6.2,
+      "p": 0.945
+     },
+     "check": {
+      "n": 105,
+      "seen": 5.7,
+      "chance": 5.5,
+      "p": 0.913
+     }
+    },
+    {
+     "rule": "Progressed Moon",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 8.7,
+      "chance": 9.2,
+      "p": 0.8
+     },
+     "check": {
+      "n": 105,
+      "seen": 3.8,
+      "chance": 8.4,
+      "p": 0.051
+     }
+    },
+    {
+     "rule": "Solar arc to the angles",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 1.9,
+      "chance": 3.7,
+      "p": 0.165
+     },
+     "check": {
+      "n": 105,
+      "seen": 5.7,
+      "chance": 3.7,
+      "p": 0.21
+     }
+    },
+    {
+     "rule": "Slow planet transits",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 31.1,
+      "chance": 30.1,
+      "p": 0.746
+     },
+     "check": {
+      "n": 105,
+      "seen": 27.6,
+      "chance": 32.0,
+      "p": 0.296
+     }
+    },
+    {
+     "rule": "Solar return",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 15.5,
+      "chance": 14.3,
+      "p": 0.578
+     },
+     "check": {
+      "n": 105,
+      "seen": 14.3,
+      "chance": 13.4,
+      "p": 0.759
+     }
+    },
+    {
+     "rule": "Personal year number",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 20.9,
+      "chance": 21.9,
+      "p": 0.704
+     },
+     "check": {
+      "n": 105,
+      "seen": 16.2,
+      "chance": 18.5,
+      "p": 0.5
+     }
+    },
+    {
+     "rule": "Main or sub-period, classic",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 45.6,
+      "chance": 50.1,
+      "p": 0.141
+     },
+     "check": {
+      "n": 105,
+      "seen": 46.7,
+      "chance": 51.8,
+      "p": 0.196
+     }
+    },
+    {
+     "rule": "Two or more clocks together",
+     "holds": false,
+     "look": {
+      "n": 206,
+      "seen": 55.8,
+      "chance": 60.9,
+      "p": 0.114
+     },
+     "check": {
+      "n": 105,
+      "seen": 53.3,
+      "chance": 57.8,
+      "p": 0.298
+     }
+    }
+   ]
+  },
+  {
+   "kind": "office",
+   "people": 1491,
+   "rows": [
+    {
+     "rule": "Vimshottari dasha",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 41.9,
+      "chance": 44.7,
+      "p": 0.06
+     },
+     "check": {
+      "n": 483,
+      "seen": 43.7,
+      "chance": 45.9,
+      "p": 0.314
+     }
+    },
+    {
+     "rule": "Jupiter and Saturn together",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 10.0,
+      "chance": 11.3,
+      "p": 0.198
+     },
+     "check": {
+      "n": 483,
+      "seen": 8.3,
+      "chance": 11.1,
+      "p": 0.044
+     }
+    },
+    {
+     "rule": "Chara dasha",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 22.8,
+      "chance": 22.5,
+      "p": 0.793
+     },
+     "check": {
+      "n": 483,
+      "seen": 21.7,
+      "chance": 22.7,
+      "p": 0.618
+     }
+    },
+    {
+     "rule": "KP significators",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 16.4,
+      "chance": 16.7,
+      "p": 0.757
+     },
+     "check": {
+      "n": 483,
+      "seen": 15.3,
+      "chance": 16.1,
+      "p": 0.63
+     }
+    },
+    {
+     "rule": "Annual chart and Muntha",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 29.2,
+      "chance": 29.1,
+      "p": 0.943
+     },
+     "check": {
+      "n": 483,
+      "seen": 29.8,
+      "chance": 29.0,
+      "p": 0.696
+     }
+    },
+    {
+     "rule": "Yearly profection",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 9.3,
+      "chance": 9.3,
+      "p": 0.996
+     },
+     "check": {
+      "n": 483,
+      "seen": 8.5,
+      "chance": 8.5,
+      "p": 0.961
+     }
+    },
+    {
+     "rule": "Zodiacal releasing",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 17.3,
+      "chance": 16.8,
+      "p": 0.712
+     },
+     "check": {
+      "n": 483,
+      "seen": 18.6,
+      "chance": 17.2,
+      "p": 0.407
+     }
+    },
+    {
+     "rule": "Progressed Moon",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 7.6,
+      "chance": 8.5,
+      "p": 0.319
+     },
+     "check": {
+      "n": 483,
+      "seen": 10.4,
+      "chance": 8.4,
+      "p": 0.123
+     }
+    },
+    {
+     "rule": "Solar arc to the angles",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 4.1,
+      "chance": 4.2,
+      "p": 0.868
+     },
+     "check": {
+      "n": 483,
+      "seen": 5.0,
+      "chance": 4.7,
+      "p": 0.776
+     }
+    },
+    {
+     "rule": "Slow planet transits",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 31.2,
+      "chance": 30.3,
+      "p": 0.496
+     },
+     "check": {
+      "n": 483,
+      "seen": 27.7,
+      "chance": 30.5,
+      "p": 0.19
+     }
+    },
+    {
+     "rule": "Solar return",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 13.3,
+      "chance": 14.7,
+      "p": 0.195
+     },
+     "check": {
+      "n": 483,
+      "seen": 17.8,
+      "chance": 15.1,
+      "p": 0.084
+     }
+    },
+    {
+     "rule": "Personal year number",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 21.5,
+      "chance": 22.3,
+      "p": 0.585
+     },
+     "check": {
+      "n": 483,
+      "seen": 25.1,
+      "chance": 23.0,
+      "p": 0.28
+     }
+    },
+    {
+     "rule": "Main or sub-period, classic",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 68.4,
+      "chance": 68.8,
+      "p": 0.712
+     },
+     "check": {
+      "n": 483,
+      "seen": 67.3,
+      "chance": 70.3,
+      "p": 0.093
+     }
+    },
+    {
+     "rule": "Two or more clocks together",
+     "holds": false,
+     "look": {
+      "n": 1008,
+      "seen": 66.0,
+      "chance": 68.8,
+      "p": 0.05
+     },
+     "check": {
+      "n": 483,
+      "seen": 67.3,
+      "chance": 69.0,
+      "p": 0.398
+     }
+    }
+   ]
+  },
+  {
+   "kind": "award",
+   "people": 896,
+   "rows": [
+    {
+     "rule": "Vimshottari dasha",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 45.9,
+      "chance": 45.5,
+      "p": 0.804
+     },
+     "check": {
+      "n": 267,
+      "seen": 44.2,
+      "chance": 45.1,
+      "p": 0.738
+     }
+    },
+    {
+     "rule": "Jupiter and Saturn together",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 9.4,
+      "chance": 10.8,
+      "p": 0.25
+     },
+     "check": {
+      "n": 267,
+      "seen": 12.7,
+      "chance": 11.2,
+      "p": 0.394
+     }
+    },
+    {
+     "rule": "Chara dasha",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 20.8,
+      "chance": 21.7,
+      "p": 0.594
+     },
+     "check": {
+      "n": 267,
+      "seen": 24.0,
+      "chance": 22.1,
+      "p": 0.46
+     }
+    },
+    {
+     "rule": "KP significators",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 16.5,
+      "chance": 18.0,
+      "p": 0.311
+     },
+     "check": {
+      "n": 267,
+      "seen": 17.6,
+      "chance": 15.1,
+      "p": 0.198
+     }
+    },
+    {
+     "rule": "Annual chart and Muntha",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 28.1,
+      "chance": 28.7,
+      "p": 0.775
+     },
+     "check": {
+      "n": 267,
+      "seen": 28.1,
+      "chance": 28.3,
+      "p": 0.949
+     }
+    },
+    {
+     "rule": "Yearly profection",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 7.8,
+      "chance": 7.9,
+      "p": 0.918
+     },
+     "check": {
+      "n": 267,
+      "seen": 10.5,
+      "chance": 10.4,
+      "p": 0.945
+     }
+    },
+    {
+     "rule": "Zodiacal releasing",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 15.9,
+      "chance": 16.5,
+      "p": 0.699
+     },
+     "check": {
+      "n": 267,
+      "seen": 13.9,
+      "chance": 16.2,
+      "p": 0.255
+     }
+    },
+    {
+     "rule": "Progressed Moon",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 7.9,
+      "chance": 8.5,
+      "p": 0.631
+     },
+     "check": {
+      "n": 267,
+      "seen": 6.4,
+      "chance": 8.5,
+      "p": 0.199
+     }
+    },
+    {
+     "rule": "Solar arc to the angles",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 4.3,
+      "chance": 4.0,
+      "p": 0.654
+     },
+     "check": {
+      "n": 267,
+      "seen": 3.0,
+      "chance": 4.1,
+      "p": 0.34
+     }
+    },
+    {
+     "rule": "Slow planet transits",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 27.8,
+      "chance": 30.0,
+      "p": 0.228
+     },
+     "check": {
+      "n": 267,
+      "seen": 31.8,
+      "chance": 29.9,
+      "p": 0.474
+     }
+    },
+    {
+     "rule": "Solar return",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 14.5,
+      "chance": 14.1,
+      "p": 0.812
+     },
+     "check": {
+      "n": 267,
+      "seen": 13.1,
+      "chance": 14.5,
+      "p": 0.504
+     }
+    },
+    {
+     "rule": "Personal year number",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 25.6,
+      "chance": 22.1,
+      "p": 0.028
+     },
+     "check": {
+      "n": 267,
+      "seen": 15.7,
+      "chance": 21.8,
+      "p": 0.013
+     }
+    },
+    {
+     "rule": "Main or sub-period, classic",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 70.4,
+      "chance": 69.7,
+      "p": 0.663
+     },
+     "check": {
+      "n": 267,
+      "seen": 68.9,
+      "chance": 69.1,
+      "p": 0.951
+     }
+    },
+    {
+     "rule": "Two or more clocks together",
+     "holds": false,
+     "look": {
+      "n": 629,
+      "seen": 67.6,
+      "chance": 68.4,
+      "p": 0.646
+     },
+     "check": {
+      "n": 267,
+      "seen": 67.8,
+      "chance": 67.6,
+      "p": 0.944
+     }
+    }
+   ]
+  },
+  {
+   "kind": "child",
+   "people": 1383,
+   "rows": [
+    {
+     "rule": "Vimshottari dasha",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 42.9,
+      "chance": 43.6,
+      "p": 0.642
+     },
+     "check": {
+      "n": 424,
+      "seen": 44.3,
+      "chance": 45.3,
+      "p": 0.69
+     }
+    },
+    {
+     "rule": "Jupiter and Saturn together",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 11.6,
+      "chance": 11.0,
+      "p": 0.59
+     },
+     "check": {
+      "n": 424,
+      "seen": 13.2,
+      "chance": 11.0,
+      "p": 0.15
+     }
+    },
+    {
+     "rule": "Chara dasha",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 24.1,
+      "chance": 23.7,
+      "p": 0.789
+     },
+     "check": {
+      "n": 424,
+      "seen": 21.7,
+      "chance": 23.6,
+      "p": 0.341
+     }
+    },
+    {
+     "rule": "KP significators",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 17.5,
+      "chance": 18.2,
+      "p": 0.521
+     },
+     "check": {
+      "n": 424,
+      "seen": 15.3,
+      "chance": 18.4,
+      "p": 0.063
+     }
+    },
+    {
+     "rule": "Annual chart and Muntha",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 33.0,
+      "chance": 33.3,
+      "p": 0.819
+     },
+     "check": {
+      "n": 424,
+      "seen": 32.5,
+      "chance": 33.9,
+      "p": 0.55
+     }
+    },
+    {
+     "rule": "Yearly profection",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 9.2,
+      "chance": 9.2,
+      "p": 0.983
+     },
+     "check": {
+      "n": 424,
+      "seen": 9.2,
+      "chance": 9.4,
+      "p": 0.908
+     }
+    },
+    {
+     "rule": "Progressed Moon",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 6.9,
+      "chance": 8.2,
+      "p": 0.125
+     },
+     "check": {
+      "n": 424,
+      "seen": 8.7,
+      "chance": 8.3,
+      "p": 0.773
+     }
+    },
+    {
+     "rule": "Solar arc to the angles",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 4.8,
+      "chance": 4.7,
+      "p": 0.881
+     },
+     "check": {
+      "n": 424,
+      "seen": 5.4,
+      "chance": 4.4,
+      "p": 0.304
+     }
+    },
+    {
+     "rule": "Slow planet transits",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 29.0,
+      "chance": 30.4,
+      "p": 0.343
+     },
+     "check": {
+      "n": 424,
+      "seen": 31.4,
+      "chance": 30.8,
+      "p": 0.795
+     }
+    },
+    {
+     "rule": "Solar return",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 13.7,
+      "chance": 14.2,
+      "p": 0.62
+     },
+     "check": {
+      "n": 424,
+      "seen": 15.1,
+      "chance": 14.1,
+      "p": 0.526
+     }
+    },
+    {
+     "rule": "Main or sub-period, classic",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 68.2,
+      "chance": 68.0,
+      "p": 0.901
+     },
+     "check": {
+      "n": 424,
+      "seen": 67.7,
+      "chance": 69.1,
+      "p": 0.492
+     }
+    },
+    {
+     "rule": "Two or more clocks together",
+     "holds": false,
+     "look": {
+      "n": 959,
+      "seen": 57.5,
+      "chance": 59.1,
+      "p": 0.307
+     },
+     "check": {
+      "n": 424,
+      "seen": 58.3,
+      "chance": 59.9,
+      "p": 0.454
+     }
+    }
+   ]
+  }
+ ],
+ "natal": {
+  "people": 21159,
+  "rows": [
+   {
+    "rule": "Soldiers: Mars gives the livelihood",
+    "holds": false,
+    "look": {
+     "n": 2660,
+     "seen": 16.9,
+     "chance": 16.8,
+     "p": 0.4153
+    },
+    "check": {
+     "n": 1154,
+     "seen": 15.5,
+     "chance": 16.4,
+     "p": 0.847
+    }
+   },
+   {
+    "rule": "Sports people: Mars gives the livelihood",
+    "holds": false,
+    "look": {
+     "n": 1990,
+     "seen": 17.1,
+     "chance": 16.5,
+     "p": 0.147
+    },
+    "check": {
+     "n": 874,
+     "seen": 16.0,
+     "chance": 15.7,
+     "p": 0.4023
+    }
+   },
+   {
+    "rule": "Writers and journalists: Mercury gives the livelihood",
+    "holds": false,
+    "look": {
+     "n": 1957,
+     "seen": 16.9,
+     "chance": 16.4,
+     "p": 0.2903
+    },
+    "check": {
+     "n": 850,
+     "seen": 15.4,
+     "chance": 15.8,
+     "p": 0.6767
+    }
+   },
+   {
+    "rule": "Musicians and actors: Venus gives the livelihood",
+    "holds": false,
+    "look": {
+     "n": 2247,
+     "seen": 18.2,
+     "chance": 17.2,
+     "p": 0.0744
+    },
+    "check": {
+     "n": 904,
+     "seen": 16.7,
+     "chance": 16.1,
+     "p": 0.2839
+    }
+   },
+   {
+    "rule": "Physicians: the Sun gives the livelihood",
+    "holds": false,
+    "look": {
+     "n": 2234,
+     "seen": 8.0,
+     "chance": 8.6,
+     "p": 0.908
+    },
+    "check": {
+     "n": 980,
+     "seen": 8.0,
+     "chance": 7.6,
+     "p": 0.3475
+    }
+   },
+   {
+    "rule": "Politicians: the Sun or Jupiter gives the livelihood",
+    "holds": false,
+    "look": {
+     "n": 1187,
+     "seen": 26.1,
+     "chance": 25.0,
+     "p": 0.1902
+    },
+    "check": {
+     "n": 500,
+     "seen": 26.8,
+     "chance": 24.7,
+     "p": 0.1278
+    }
+   },
+   {
+    "rule": "All groups: their planet in the 10th house",
+    "holds": false,
+    "look": {
+     "n": 12277,
+     "seen": 9.4,
+     "chance": 9.4,
+     "p": 0.4625
+    },
+    "check": {
+     "n": 5263,
+     "seen": 9.1,
+     "chance": 9.0,
+     "p": 0.3675
+    }
+   },
+   {
+    "rule": "Sports people: Mars just risen or at its highest",
+    "holds": false,
+    "look": {
+     "n": 1990,
+     "seen": 24.7,
+     "chance": 23.3,
+     "p": 0.0222
+    },
+    "check": {
+     "n": 874,
+     "seen": 24.5,
+     "chance": 23.1,
+     "p": 0.0896
+    }
+   },
+   {
+    "rule": "Scientists and physicians: Saturn just risen or at its highest",
+    "holds": true,
+    "look": {
+     "n": 3050,
+     "seen": 24.1,
+     "chance": 21.6,
+     "p": 0.0002
+    },
+    "check": {
+     "n": 1351,
+     "seen": 26.0,
+     "chance": 21.4,
+     "p": 0.0002
+    }
+   },
+   {
+    "rule": "Actors: Jupiter just risen or at its highest",
+    "holds": false,
+    "look": {
+     "n": 1252,
+     "seen": 25.6,
+     "chance": 24.0,
+     "p": 0.08
+    },
+    "check": {
+     "n": 518,
+     "seen": 25.1,
+     "chance": 22.7,
+     "p": 0.0864
+    }
+   },
+   {
+    "rule": "Writers: the Moon just risen or at its highest",
+    "holds": false,
+    "look": {
+     "n": 1290,
+     "seen": 26.2,
+     "chance": 23.1,
+     "p": 0.004
+    },
+    "check": {
+     "n": 574,
+     "seen": 23.0,
+     "chance": 22.8,
+     "p": 0.4809
+    }
+   }
+  ]
+ }
+}

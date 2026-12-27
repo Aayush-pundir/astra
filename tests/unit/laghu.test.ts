@@ -1,0 +1,17 @@
+import { describe, expect, it } from 'vitest';
+import { pair, role, tie } from '@/engine/predict/laghu';
+import { NINE, type Graha } from '@/engine/types';
+import type { Natal } from '@/engine/vedic';
+/** Hand-made charts. Unnamed planets sit in Gemini, the Moon opposite the Sun is full. */
+const chart = (asc: number, at: Partial<Record<Graha, number>> = {}) => ({ asc: asc * 30 + 5, planets: Object.fromEntries(NINE.map((g) => [g, { id: g, sign: at[g] ?? 2, lon: (at[g] ?? 2) * 30 + 5 }])) }) as unknown as Natal;
+const [AR, TA, GE, CN, LE, VI, LI, SC, SG, CP, AQ, PI] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], word = (a: number, g: Graha, at = {}) => role(chart(a, at), g)!.word;
+describe('Laghu Parashari, worked by hand', () => {
+  it('finds one planet joining an angle and a trine for exactly six rising signs', () => { const got = [AR, TA, GE, CN, LE, VI, LI, SC, SG, CP, AQ, PI].flatMap((a) => NINE.filter((g) => word(a, g) === 'yoga').map((g) => `${a} ${g}`)); expect(got).toEqual([`${TA} Saturn`, `${CN} Mars`, `${LE} Mars`, `${LI} Saturn`, `${CP} Venus`, `${AQ} Venus`]); });
+  it('judges by the houses ruled, 1 v6 to 9', () => { expect([word(AR, 'Mercury'), word(AR, 'Jupiter'), word(AR, 'Mars'), word(LI, 'Venus'), word(TA, 'Jupiter'), word(GE, 'Saturn'), word(LE, 'Moon')]).toEqual(['hard', 'good', 'good', 'good', 'hard', 'mixed', 'plain']); });
+  it('frees the Sun and the Moon from the fault of the 8th, 1 v11', () => { expect([word(CP, 'Sun'), word(SG, 'Moon'), word(AQ, 'Mercury'), word(SC, 'Mercury')]).toEqual(['plain', 'plain', 'mixed', 'hard']); });
+  it('lets a gentle lord of an angle hold back its good, and a harsh one its harm, 1 v7', () => { expect(role(chart(GE), 'Jupiter')!.why.map((r) => r.side)).toEqual(['against']); expect(role(chart(AR), 'Saturn')!.why.map((r) => r.side)).toEqual(['note', 'note']); expect(role(chart(AR, { Moon: CP, Sun: CN }), 'Moon')!.why[0].side).toBe('against'); expect(role(chart(AR, { Moon: CN, Sun: CN }), 'Moon')!.why[0].side).toBe('note'); });
+  it('knows the four ties, 2 v1', () => { expect(tie(chart(AR, { Mars: TA, Venus: AR }), 'Mars', 'Venus')).toBe('exchange'); expect(tie(chart(AR, { Sun: AR, Jupiter: LI }), 'Sun', 'Jupiter')).toBe('look'); expect(tie(chart(AR, { Mercury: SC, Mars: AQ }), 'Mercury', 'Mars')).toBe(null); expect(tie(chart(AR, { Mercury: AR, Mars: CP }), 'Mercury', 'Mars')).toBe('guest'); expect(tie(chart(AR, { Sun: LE, Moon: LE }), 'Sun', 'Moon')).toBe('together'); });
+  it('joins an angle and a trine only when the two are tied, 4 v4', () => { const s = (at: Partial<Record<Graha, number>>) => pair(chart(AR, at), 'Sun', 'Moon').map((r) => r.side); expect(s({ Sun: LE, Moon: LE })).toEqual(['for']); expect(s({ Sun: LE, Moon: VI })).toEqual(['against']); });
+  it('treats a hard main period as 5 v1 to 2 says', () => { const s = (sub: Graha, at: Partial<Record<Graha, number>>) => pair(chart(TA, at), 'Jupiter', sub).map((r) => r.side); expect(s('Saturn', { Jupiter: AR, Saturn: AR })).toEqual(['note']); expect(s('Saturn', { Jupiter: AR, Saturn: TA })).toEqual(['against']); expect(s('Venus', { Jupiter: AR, Venus: TA })).toEqual([]); });
+  it('says little in a planet’s own sub-period, and nothing without a birth time', () => { expect(pair(chart(AR), 'Sun', 'Sun')[0].side).toBe('note'); expect(role({ ...chart(AR), asc: null } as Natal, 'Sun')).toBe(null); expect(pair({ ...chart(AR), asc: null } as Natal, 'Sun', 'Moon')).toEqual([]); });
+});

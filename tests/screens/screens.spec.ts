@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/insights', '/charts', '/moon-sign', '/sky', '/planets/saturn', '/planets/rahu', '/timeline', '/work', '/days', '/log', '/journal', '/ask', '/patterns', '/systems', '/calendar', '/direction', '/learn', '/money', '/trips', '/notes', '/vault', '/people', '/health', '/inbox', '/forecasts', '/study', '/astrologer', '/timing', '/birthtime', '/prashna', '/muhurta', '/match', '/proof', '/lessons', '/library', '/settings', '/welcome', '/design'];
+const PAGES = ['/', '/insights', '/charts', '/moon-sign', '/sky', '/planets/saturn', '/planets/rahu', '/timeline', '/work', '/days', '/log', '/journal', '/ask', '/patterns', '/systems', '/calendar', '/direction', '/learn', '/money', '/trips', '/notes', '/vault', '/people', '/health', '/inbox', '/forecasts', '/study', '/astrologer', '/timing', '/birthtime', '/prashna', '/muhurta', '/match', '/proof', '/lessons', '/library', '/settings', '/welcome'];
 for (const path of PAGES) {
   test(`renders ${path}`, async ({ page }, info) => {
     const errors: string[] = [];

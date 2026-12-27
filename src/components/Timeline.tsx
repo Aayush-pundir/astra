@@ -1,4 +1,5 @@
 'use client';
+import { yogas } from '@/engine/yogas';
 import { Scene } from '@/components/Scene';
 import { useState } from 'react';
 import { Plate } from '@/components/ui';
@@ -26,7 +27,7 @@ export function TimelinePage() {
 export function SystemsPage() {
   const { engine, natal, now, date } = useApp(), timed = natal.asc !== null, kp = engine.kp(natal.ms, timed ? natal.birth.place : null), yog = engine.yogini(natal).filter((y) => y.end > now).slice(0, 5), sade = engine.sadeSati(natal, now - 3 * 365 * DAY, now + 30 * 365 * DAY).filter((x) => x.end > now).slice(0, 4);
   return <div className="page"><h1>Other methods</h1><p className="lead">Each of these is its own tradition with its own rules. None of them changes your daily reading.</p>
-    <Plate title="Yogas and doshas" kind="tradition"><dl className="defs">{engine.notes(natal).map((x) => <div key={x.name}><dt>{x.name} <span className="chip">{x.result}</span></dt><dd>{x.about} <small>{x.source}.</small></dd></div>)}</dl></Plate>
+    <Plate title="Yogas and doshas" kind="tradition"><dl className="defs">{[...engine.notes(natal), ...yogas(natal)].map((x) => <div key={x.name}><dt>{x.name} <span className="chip">{x.result}</span></dt><dd>{x.about} <small>{x.source}.</small></dd></div>)}</dl></Plate>
     <div className="grid two">
       <Plate title="Sade Sati" kind="tradition">{sade.length ? <ul className="moves">{sade.map((x) => <li key={x.start}><b>{x.phase}</b><span>{x.start <= now ? 'Now' : date(x.start)} to {date(x.end)}</span></li>)}</ul> : <p>Not in the next 30 years.</p>}<p className="muted small">Saturn in the signs before, on and after your birth Moon, about 7½ years in all. Tradition calls it a time of work and patience, not of doom.</p></Plate>
       <Plate title="Yogini dasha" kind="tradition"><ul className="moves">{yog.map((y) => <li key={y.start}><b>{y.name}</b><span>{y.start <= now ? 'now' : date(y.start)} to {date(y.end)}: {y.theme}</span></li>)}</ul><p className="muted small">A 36-year cycle from the birth star. It often disagrees with Vimshottari.</p></Plate>

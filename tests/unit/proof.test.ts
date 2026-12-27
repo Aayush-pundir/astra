@@ -16,3 +16,11 @@ describe('range and support', () => {
   it('starts at 12 or two years before the first event, and never without events', () => { expect(testRange(n, [], now)).toBeNull(); const r = testRange(n, [{ id: 'x', topic: 'career', ms: Date.parse('2015-06-01') }], now)!; expect(new Date(r.from).getUTCFullYear()).toBe(2013); expect(new Date(testRange(n, [{ id: 'x', topic: 'career', ms: Date.parse('2002-06-01') }], now)!.from).getUTCFullYear()).toBe(2002); });
   it('names the methods that point at an event, for a moved time, without changing the chart', () => { const before = JSON.stringify(n.birth), m = support(e, n, 8, [{ id: 'x', topic: 'career', ms: Date.parse('2015-06-01') }], Date.parse('2012-01-01'), now); expect(m.get('x')).toBeInstanceOf(Array); expect(JSON.stringify(n.birth)).toBe(before); });
 });
+
+import TIMED from '@/lib/timed-test.json';
+import { METHODS as ALL } from '@/engine/predict/methods';
+describe('timed-birth test shown on the proof page', () => {
+  const names = new Set([...ALL.map((m) => m.name), 'Main or sub-period, classic', 'Two or more clocks together']), rows = TIMED.timed.flatMap((k) => k.rows);
+  it('names real methods and holds totals only', () => { expect(rows).toHaveLength(53); for (const r of rows) expect(names.has(r.rule)).toBe(true); expect(JSON.stringify(TIMED)).not.toMatch(/Q\d{2,}|\d{4}-\d\d-\d\d/); });
+  it('marks a rule as held only if both parts support it', () => { for (const r of [...rows, ...TIMED.natal.rows]) if (r.holds) expect(r.look.seen > r.look.chance && r.check.seen > r.check.chance && r.check.p < 0.05).toBe(true); expect(rows.some((r) => r.holds)).toBe(false); });
+});

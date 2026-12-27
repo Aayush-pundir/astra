@@ -81,3 +81,15 @@ See `ACCURACY_REPORT.md`.
 ## Not claimed
 
 No calculation here shows that a prediction will come true. Accuracy figures describe positions in the sky only.
+
+## Laghu Parashari rules for periods (rules 2)
+
+Read in the edition [T25]; the scan has reading errors, so unclear verses were checked against the Hindi meaning. Code: `src/engine/predict/laghu.ts`, tests: `tests/unit/laghu.test.ts`.
+
+- Lords of the 5th and 9th are good; lords of the 3rd, 6th and 11th are hard (1, v6). Lords of the 2nd and 12th act by company and place, so nothing is said of them alone (1, v8).
+- A gentle planet that rules an angle holds back its good, a harsh one its harm (1, v7). A planet that rules an angle and a trine, and no hard house, joins the two (1, v12; 2, v1 to 3).
+- The 8th lord is hard, unless it also rules the rising sign. The Sun and the Moon are free of this (1, v9 to 11).
+- Rahu and Ketu act by their house and company (1, v13).
+- Two planets are tied by exchange, by looking at each other, by one sitting in the sign of the other and being seen by it, or by sitting together (2, v1).
+- A planet shows its special result in the sub-periods of planets tied to it, not in its own (4, v1 to 2). Angle and trine lords help each other only when tied (4, v4). In the main period of a hard planet, an untied good planet strains and a tied one gives mixed results (5, v1 to 2).
+- Our own choices: the Moon counts as gentle when more than half lit (the text says full), and a trine lord that also rules a hard house is called mixed.

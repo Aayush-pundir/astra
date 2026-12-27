@@ -318,11 +318,50 @@ North is at the top.|उत्तर ऊपर है।|North upar hai.
 The compass is read only while this map is open.|कंपास केवल तब पढ़ा जाता है जब यह नक़्शा खुला हो।|Compass sirf tab padha jaata hai jab yeh naksha khula ho.
 Nothing from it is saved or sent, and no prediction uses it.|इससे कुछ सहेजा या भेजा नहीं जाता, और कोई पूर्वानुमान इसका उपयोग नहीं करता।|Isse kuch save ya bheja nahin jaata, aur koi prediction iska use nahin karta.
 Tested on public records|सार्वजनिक रिकॉर्ड पर जाँच|Public records par jaanch
+Rules that use the birth time|जन्म समय वाले नियम|Birth time wale niyam
+Do the rising sign, houses and dashas point at real event dates more often than chance?|क्या लग्न, भाव और दशाएँ असली घटनाओं की तारीख़ों पर संयोग से ज़्यादा सही बैठते हैं?|Kya lagna, bhaav aur dasha asli ghatnaon ki dates par sanyog se zyada sahi baithte hain?
+Astra checked all its methods on people whose birth time was recorded.|Astra ने अपने सभी तरीक़े उन लोगों पर जाँचे जिनका जन्म समय दर्ज था।|Astra ne apne saare tareeke un logon par jaanche jinka birth time darj tha.
+See the numbers, with birth time|आँकड़े देखें, जन्म समय के साथ|Numbers dekhiye, birth time ke saath
+Rules that use only the birth date|केवल जन्म तारीख़ वाले नियम|Sirf birth date wale niyam
+See the numbers, birth date only|आँकड़े देखें, केवल जन्म तारीख़|Numbers dekhiye, sirf birth date
+Profession in the birth chart|जन्म कुंडली में पेशा|Janm kundli mein pesha
+Does the planet a tradition gives to a profession stand out in the charts of people who had it?|परंपरा जिस पेशे को जो ग्रह देती है, क्या वह उन लोगों की कुंडली में सच में उभरता है?|Parampara jis peshe ko jo grah deti hai, kya woh un logon ki kundli mein sach mein ubharta hai?
+No Vedic rule did better than chance.|कोई वैदिक नियम संयोग से बेहतर नहीं निकला।|Koi Vedic niyam sanyog se behtar nahin nikla.
+One Western claim held: Saturn just risen or at its highest for scientists and physicians.|एक पश्चिमी दावा टिका: वैज्ञानिकों और चिकित्सकों में शनि अभी उगा हुआ या सबसे ऊँचे स्थान पर।|Ek Western daava tika: scientists aur doctors mein Shani abhi uga hua ya sabse unchi jagah par.
+The claim was first made from mostly these same records, so this is not separate proof.|यह दावा पहली बार ज़्यादातर इन्हीं रिकॉर्ड से बना था, इसलिए यह अलग प्रमाण नहीं है।|Yeh daava pehli baar zyadatar inhi records se bana tha, isliye yeh alag saboot nahin hai.
+See the numbers, profession|आँकड़े देखें, पेशा|Numbers dekhiye, pesha
+Professions|पेशे|Peshe
+True for this group|इस समूह में सही|Is group mein sahi
+First child|पहला बच्चा|Pehla bachcha
+So read the dates in Astra as what a tradition says, not as a forecast that has been shown to work.|इसलिए Astra की तारीख़ों को परंपरा का कथन मानें, ऐसा पूर्वानुमान नहीं जो सही साबित हुआ हो।|Isliye Astra ki dates ko parampara ki baat maaniye, aisa forecast nahin jo sahi saabit hua ho.
+Do not base a big decision on them.|इनके आधार पर कोई बड़ा निर्णय न लें।|Inke aadhaar par koi bada faisla mat lijiye.
+The tables show the second part, kept aside until the end.|तालिकाएँ दूसरा हिस्सा दिखाती हैं, जो अंत तक अलग रखा गया था।|Tables doosra hissa dikhati hain, jo ant tak alag rakha gaya tha.
+The plans were fixed before the results were seen.|योजनाएँ परिणाम देखने से पहले तय की गई थीं।|Plans results dekhne se pehle tay kiye gaye the.
+Money, home, travel and learning were not tested.|धन, घर, यात्रा और पढ़ाई की जाँच नहीं हुई।|Paisa, ghar, yatra aur padhai ki jaanch nahin hui.
+Effects smaller than about 5 in 100 could be missed, and for weddings about 9 in 100.|लगभग 100 में 5 से छोटा असर छूट सकता है, और शादियों में लगभग 100 में 9 से छोटा।|Kareeb 100 mein 5 se chhota asar chhoot sakta hai, aur shaadiyon mein kareeb 100 mein 9 se chhota.
+An astrologer’s own judgement of a whole chart was not tested.|पूरी कुंडली पर किसी ज्योतिषी की अपनी समझ नहीं जाँची गई।|Poori kundli par kisi astrologer ki apni samajh nahin jaanchi gayi.
+Birth times: Open Gauquelin Database, CC BY-SA 4.0.|जन्म समय: Open Gauquelin Database, CC BY-SA 4.0।|Birth times: Open Gauquelin Database, CC BY-SA 4.0.
+Events: Wikidata.|घटनाएँ: विकिडेटा।|Ghatnaen: Wikidata.
+Main or sub-period, classic|महादशा या अंतर्दशा, पारंपरिक|Mahadasha ya antardasha, paramparik
+Soldiers: Mars gives the livelihood|सैनिक: आजीविका का ग्रह मंगल|Sainik: aajeevika ka grah Mangal
+Sports people: Mars gives the livelihood|खिलाड़ी: आजीविका का ग्रह मंगल|Khiladi: aajeevika ka grah Mangal
+Writers and journalists: Mercury gives the livelihood|लेखक और पत्रकार: आजीविका का ग्रह बुध|Lekhak aur patrakar: aajeevika ka grah Budh
+Musicians and actors: Venus gives the livelihood|संगीतकार और अभिनेता: आजीविका का ग्रह शुक्र|Musicians aur actors: aajeevika ka grah Shukra
+Physicians: the Sun gives the livelihood|चिकित्सक: आजीविका का ग्रह सूर्य|Doctors: aajeevika ka grah Surya
+Politicians: the Sun or Jupiter gives the livelihood|राजनेता: आजीविका का ग्रह सूर्य या गुरु|Politicians: aajeevika ka grah Surya ya Guru
+All groups: their planet in the 10th house|सभी समूह: उनका ग्रह 10वें भाव में|Saare groups: unka grah 10ve bhaav mein
+Sports people: Mars just risen or at its highest|खिलाड़ी: मंगल अभी उगा हुआ या सबसे ऊँचा|Khiladi: Mangal abhi uga hua ya sabse uncha
+Scientists and physicians: Saturn just risen or at its highest|वैज्ञानिक और चिकित्सक: शनि अभी उगा हुआ या सबसे ऊँचा|Scientists aur doctors: Shani abhi uga hua ya sabse uncha
+Actors: Jupiter just risen or at its highest|अभिनेता: गुरु अभी उगा हुआ या सबसे ऊँचा|Actors: Guru abhi uga hua ya sabse uncha
+Writers: the Moon just risen or at its highest|लेखक: चंद्र अभी उगा हुआ या सबसे ऊँचा|Lekhak: Chandra abhi uga hua ya sabse uncha
+Not shown to work.|काम करना साबित नहीं हुआ।|Kaam karna saabit nahin hua.
+On public records no method beat chance.|सार्वजनिक रिकॉर्ड पर कोई तरीक़ा संयोग से बेहतर नहीं निकला।|Public records par koi tareeka sanyog se behtar nahin nikla.
+See the page “Does it work?”.|“क्या यह काम करता है?” पन्ना देखें।|“Kya yeh kaam karta hai?” page dekhiye.
+Awards|पुरस्कार|Awards
 Do rules that need only a birth date point at real event dates more often than chance?|क्या केवल जन्म तारीख़ वाले नियम असली घटनाओं की तारीख़ों पर संयोग से ज़्यादा सही बैठते हैं?|Kya sirf birth date wale niyam asli ghatnaon ki dates par sanyog se zyada sahi baithte hain?
 Astra checked this on dated weddings and public offices from Wikidata.|Astra ने यह विकिडेटा की तारीख़ वाली शादियों और सार्वजनिक पदों पर जाँचा।|Astra ne yeh Wikidata ki date wali shaadiyon aur public padon par jaancha.
 No effect was found for any rule.|किसी भी नियम का असर नहीं मिला।|Kisi bhi niyam ka asar nahin mila.
 {} of {} rules held in both parts of the data.|{2} में से {1} नियम आँकड़ों के दोनों हिस्सों में टिके।|{2} mein se {1} niyam data ke dono hisson mein tike.
-See the numbers|आँकड़े देखें|Numbers dekhiye
 Weddings|शादियाँ|Shaadiyan
 Public offices|सार्वजनिक पद|Public pad
 People: {}|लोग: {}|Log: {}
@@ -330,10 +369,7 @@ Rule|नियम|Niyam
 True at the event|घटना के समय सही|Ghatna ke samay sahi
 Held in both parts|दोनों हिस्सों में टिका|Dono hisson mein tika
 No effect found|असर नहीं मिला|Asar nahin mila
-The table shows the second part, kept aside until the end.|तालिका दूसरा हिस्सा दिखाती है, जो अंत तक अलग रखा गया था।|Table doosra hissa dikhati hai, jo ant tak alag rakha gaya tha.
-The plan was fixed before the results were seen.|योजना परिणाम देखने से पहले तय की गई थी।|Plan results dekhne se pehle tay kiya gaya tha.
 These are well-known people only.|ये केवल प्रसिद्ध लोग हैं।|Yeh sirf mashhoor log hain.
-Without birth times, the rising sign, houses and dashas could not be tested.|जन्म समय के बिना लग्न, भाव और दशाएँ नहीं जाँची जा सकीं।|Birth time ke bina lagna, bhaav aur dasha nahin jaanche ja sake.
 Jupiter in a good place from the Moon|चंद्रमा से शुभ स्थान में गुरु|Chandra se achhi jagah mein Guru
 Saturn in a good place from the Moon|चंद्रमा से शुभ स्थान में शनि|Chandra se achhi jagah mein Shani
 Jupiter in or looking at the 7th from the Moon|चंद्रमा से 7वें में गुरु, या उस पर दृष्टि|Chandra se 7ve mein Guru, ya us par drishti

@@ -6,10 +6,12 @@ import { random } from '@/lib/evaluate';
 import type { Past } from './backtest';
 /** The same birth, moved by some minutes. The original is never touched. */
 export function shifted(e: Engine, n: Natal, minutes: number): Natal { const ms = n.ms + minutes * 60000, z = n.birth.place.zone, clock = new Date(ms + offsetAt(ms, z)).toISOString().slice(11, 16); return e.natal({ ...n.birth, date: localDay(ms, z), time: clock, certainty: 'exact' }); }
+/** Days by which a main period moves. Compared with the period of the same ruler, because the first ruler itself can change. */
+const slip = (n: Natal, m: Natal) => { const p = m.dasha[1], near = n.dasha.filter((q) => q.lord === p.lord).map((q) => p.start - q.start); return Math.round(near.reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a)) / DAY); };
 export interface Shift { minutes: number; clock: string; asc: number; ascMove: number; d9: number; d10: number; d60: number; dashaDays: number; changed: string[] }
 /** What moves when the clock time moves. Dates of the dasha move with the Moon. */
 export function sensitivity(e: Engine, n: Natal, list = [-30, -15, -10, -5, -2, 2, 5, 10, 15, 30]): Shift[] {
-  if (n.asc === null) return []; return list.map((minutes) => { const m = shifted(e, n, minutes), a = m.asc!, changed: string[] = []; if (sign(a) !== sign(n.asc!)) changed.push('rising sign'); for (const v of [9, 10, 60]) if (varga(v, a) !== varga(v, n.asc!)) changed.push(`D${v}`); if (m.dasha[0].lord !== n.dasha[0].lord) changed.push('first dasha'); return { minutes, clock: m.birth.time!, asc: a, ascMove: norm(a - n.asc! + 180) - 180, d9: varga(9, a), d10: varga(10, a), d60: varga(60, a), dashaDays: Math.round((m.dasha[1].start - n.dasha[1].start) / DAY), changed }; });
+  if (n.asc === null) return []; return list.map((minutes) => { const m = shifted(e, n, minutes), a = m.asc!, changed: string[] = []; if (sign(a) !== sign(n.asc!)) changed.push('rising sign'); for (const v of [9, 10, 60]) if (varga(v, a) !== varga(v, n.asc!)) changed.push(`D${v}`); if (m.dasha[0].lord !== n.dasha[0].lord) changed.push('first dasha'); return { minutes, clock: m.birth.time!, asc: a, ascMove: norm(a - n.asc! + 180) - 180, d9: varga(9, a), d10: varga(10, a), d60: varga(60, a), dashaDays: slip(n, m), changed }; });
 }
 /** Only methods whose dates move with the birth minute. The rest would add noise. */
 export const USES = ['vimshottari', 'chara', 'kp', 'annual', 'profection', 'progression', 'arc', 'return'];

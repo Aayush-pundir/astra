@@ -94,4 +94,10 @@ export const SOURCES: { id: string; title: string; type: string; read: string; u
   {"id": "T21", "title": "Krishnamurti Padhdhati, volume I, scan text, significators", "type": "primary", "read": "relevant sections read", "url": "https://archive.org/details/in.ernet.dli.2015.128044"},
   {"id": "T22", "title": "Brihat Samhita, tr. N. Chidambaram Iyer, 1885, scan text", "type": "primary", "read": "relevant sections read", "url": "https://archive.org/details/brihatsamhitaenglishtranslationchidambaramiyerwithappendix1885_432_w"},
   {"id": "T23", "title": "Drik Panchang, choghadiya table", "type": "vendor page", "read": "page read", "url": "https://www.drikpanchang.com/muhurat/choghadiya.html"},
+  {"id": "T24", "title": "Open Gauquelin Database, timed births, CC BY-SA 4.0", "type": "data", "read": "file used for tests", "url": "https://opengauquelin.org/downloads"},
+  {"id": "T25", "title": "Laghu Parashari, Sanskrit and Hindi edition of Achyutananda Jha, scan", "type": "primary, scan", "read": "chapters 1, 2, 4 and 5 used", "url": "https://archive.org/details/in.ernet.dli.2015.326279"},
+  {"id": "T26", "title": "Phaladeepika, V. Subrahmanya Sastri, 1937, English, scan", "type": "primary, scan", "read": "all 28 chapters read; damaged lines listed", "url": "https://archive.org/details/in.ernet.dli.2015.92117"},
+  {"id": "T27", "title": "Brihat Jataka, tr. N. Chidambaram Aiyar, 1905, scan", "type": "primary, scan", "read": "chapters 1 to 28 read; preface unreadable", "url": "https://archive.org/details/brihatjataka00varaiala"},
+  {"id": "T28", "title": "Saravali, Sanskrit, 1928, scan", "type": "primary, scan", "read": "chapters 1 to 54 read; about 35 doubtful places", "url": "https://archive.org/details/7888_20261115"},
+  {"id": "T29", "title": "Jataka Parijata, tr. V. Subrahmanya Sastri, two volumes, scan", "type": "primary, scan", "read": "chapters 1, 2 and 6 to 18 read in English", "url": "https://archive.org/details/JatakaParijataVolIOfIIByVSubrahmanyaSastri"},
 ];

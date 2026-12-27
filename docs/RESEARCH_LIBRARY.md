@@ -4,9 +4,12 @@ Accessed 2026-12-27. IDs point to `research/sources.csv`.
 
 ## What has and has not been read
 
-- **94 sources** are registered. The `extent_read` column says how far each was read: full page, part, search summary only, or catalogue record only.
+- **99 sources** are registered. The `extent_read` column says how far each was read: full page, part, search summary only, or catalogue record only.
 - **1,774 library records** are listed in `research/catalogue.csv`. They came from keyword searches of the Internet Archive. They include duplicates, unrelated titles and works of poor quality. **None of them has been reviewed.**
-- **No astrology book has been read cover to cover.** The earlier version used selected chapters of Brihat Parashara Hora Shastra (BPHS) and Phaladeepika.
+- **Four classical books were read through, in scans, by reading agents who wrote notes on every chapter:** Phaladeepika, 1937 English edition, all 28 chapters [T26]; Brihat Jataka, 1905 English edition, chapters 1 to 28 [T27]; Saravali, 1928 Sanskrit edition, chapters 1 to 54 [T28]; Laghu Parashari, whole text, of which chapters 1, 2, 4 and 5 are used [T25]. Damaged lines are listed in the notes and were not used.
+- **One was read in part:** Jataka Parijata, chapters 1, 2 and 6 to 18 of 18 [T29]. Chapters 3 to 5 (birth, infant death, length of life) were left out.
+- **BPHS** was read only in the chapters named under each rule [T15].
+- **Not read:** the two books of B. V. Raman, Light on Life, the Santhanam edition of BPHS and Bharatiya Jyotish of Nemichandra Shastri. They look to be in copyright. They can be read if the owner supplies a copy.
 - This project must not say it is based on 1,000 books. That would need 1,000 works read and logged.
 
 Link check on 2026-12-27: some publishers (PubMed, Nature, UCL, National Academies, CORE, GNU) refuse automated checks, so those links were not confirmed by script.
@@ -61,3 +64,16 @@ A passage may be used by the app only when it has: tradition, work, edition, tra
 ## Open research gaps
 
 See `OPEN_QUESTIONS.md`, section Research.
+
+## Where the books disagree, and what Astra does
+
+| Point | The books | Astra |
+| --- | --- | --- |
+| Gaja Kesari | Phaladeepika and Jataka Parijata count from the Moon only. BPHS 36 also allows the rising sign | Follows BPHS, and says "possible" |
+| Lord of the 6th that also rules the rising sign | Phaladeepika 15 lets the rising sign win. BPHS 48 does not say so | Shown as a note with both views |
+| Kemadruma | Many teachers cancel it when a planet is in an angle from the Moon. Brihat Jataka rejects that. Saravali asks for more before it counts | Shown as possible or disputed, never as a verdict |
+| Retrograde planets | Phaladeepika 20 calls them strong. Saravali says so only for gentle planets | Follows Phaladeepika, and names it |
+| Sub-period lord counted from the main lord | Phaladeepika calls the 6th, 8th and 12th hard; Jataka Parijata the 6th and 8th; Saravali also the 1st and 7th | Follows Phaladeepika |
+| Periods | Brihat Jataka and Saravali use their own dasha system, not Vimshottari | Their period rules are not mixed in |
+
+Read but not built, because the text leaves a needed step open: marriage periods and transits (Jataka Parijata 14, "stronger" is not defined), work from the navamsa lord of the 10th lord (the books differ on which starting point to use; the public profession test found nothing for such rules), and results early or late in a period.

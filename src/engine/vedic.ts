@@ -1,4 +1,4 @@
-import { BADYOGA, BAV, DEC, EFFECT, EXEMPT, GOOD, GROUP, HOUSES, KARANA, LORD, LORDTIP, NATURE, PERIOD, TARA, VERSE, YOGAS } from './tables';
+import { BADYOGA, BAV, DEC, EFFECT, EXEMPT, GOOD, GROUP, HOUSES, KARANA, LORD, LORDTIP, NATURE, PERIOD, TARA, YOGAS, cite26 } from './tables';
 import { at, localDay, offsetAt, toUtc } from './time';
 import { DAY, NINE, SEVEN, norm, type Birth, type BodyName, type Ephemeris, type Graha, type Place, type Settings } from './types';
 
@@ -55,7 +55,7 @@ export interface Limb { name: string; until: number }
 export interface Panchang { tithi: Limb & { n: number; rikta: boolean }; nakshatra: Limb; yoga: Limb & { bad: boolean }; karana: Limb; dayLord: Graha; weekday: number; group: string; suits: string; phase: number }
 export interface DayTimes { rise: number; set: number; rahu: [number, number]; abhijit: [number, number]; horas: { lord: Graha; start: number; end: number }[] }
 
-const DRISHTI: Partial<Record<Graha, number[]>> = { Mars: [4, 7, 8], Jupiter: [5, 7, 9], Saturn: [3, 7, 10], Rahu: [], Ketu: [] }; // BPHS 26, v2-5
+export const DRISHTI: Partial<Record<Graha, number[]>> = { Mars: [4, 7, 8], Jupiter: [5, 7, 9], Saturn: [3, 7, 10], Rahu: [], Ketu: [] }; // BPHS 26, v2-5
 const ACT: Record<Graha, string> = { Sun: 'puts a spotlight on', Moon: 'stirs feelings about', Mars: 'heats up and pushes', Mercury: 'brings talk, messages and thought to', Jupiter: 'expands and protects', Venus: 'sweetens and softens', Saturn: 'slows, tests and strengthens', Rahu: 'magnifies and unsettles', Ketu: 'loosens your grip on' };
 const AREAS: Record<Area, { houses: number[]; planets: Graha[]; days: number[] }> = {
   Career: { houses: [10, 6], planets: ['Sun', 'Saturn', 'Mercury'], days: [0, 3, 4] }, Money: { houses: [2, 11], planets: ['Jupiter', 'Mercury', 'Venus'], days: [3, 4, 5] },
@@ -115,7 +115,7 @@ export function createEngine(eph: Ephemeris, settings: Settings) {
         const b = n.planets[q], bh = houseFrom(b.sign, base), gap = Math.abs(norm(t.lon - b.lon + 180) - 180);
         return bh === house ? [gap < 5 ? `close to your birth ${q}, ${gap.toFixed(1)}° apart` : `in the same house as your birth ${q}`] : looks.includes(bh) ? [`aspects your birth ${q} in house ${bh}`] : [];
       });
-      return { ...t, house, fromMoon, good: good && !blocked, blocked, bindu: n.bav?.[p]?.[t.sign] ?? null, active: !(p in DEC) || Math.floor((t.lon % 30) / 10) === DEC[p], text: EFFECT[p][fromMoon - 1], source: `Phaladeepika 26, v${VERSE[p]}`, looks, touches,
+      return { ...t, house, fromMoon, good: good && !blocked, blocked, bindu: n.bav?.[p]?.[t.sign] ?? null, active: !(p in DEC) || Math.floor((t.lon % 30) / 10) === DEC[p], text: EFFECT[p][fromMoon - 1], source: cite26(p), looks, touches,
         role: role < 0 ? null : ['main dasha lord', 'sub-period lord', 'current sub-sub-period lord'][role],
         why: `${p} is crossing your ${ordinal(house)} house${n.asc === null ? ' from the Moon' : ''}, so tradition says it ${ACT[p]} ${HOUSES[house - 1]}.${rules.length ? ` It rules your ${rules.map(ordinal).join(' and ')} house, so it also brings in ${rules.map((r) => HOUSES[r - 1]).join('; and ')}.` : ''}` };
     });

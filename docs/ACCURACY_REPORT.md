@@ -35,7 +35,19 @@ Run once on 2026-12-27, exactly as fixed beforehand in [PUBLIC_TEST_PLAN](PUBLIC
 | Public office | Saturn in a hard aspect | 6.68% / 6.67% | 6.63% / 6.67% | no effect found |
 | Public office | Personal year number | 22.3% / 22.21% | 22.27% / 22.2% | no effect found |
 
-**No rule did better than chance.** With this many people a real effect of about one or two percentage points would have been seen for most rules. This says nothing about rules that need a birth time (rising sign, houses, dashas), which could not be tested. People whose Moon changed sign near their birthday are left out of the Moon rules. The code was first run on invented random dates and rightly found nothing. Code: `research/public-test`.
+**No rule did better than chance.** With this many people a real effect of about one or two percentage points would have been seen for most rules. Rules that need a birth time are tested in the next section. People whose Moon changed sign near their birthday are left out of the Moon rules. The code was first run on invented random dates and rightly found nothing. Code: `research/public-test`.
+
+## Methods that need a birth time, tested on recorded births
+
+Plans, full tables and limits: [timing](PUBLIC_TEST_PLAN_TIMED.md), [profession in the birth chart](PUBLIC_TEST_PLAN_NATAL.md). Each plan was fixed before its result was seen; the timing plan was committed first (`d9d8d40`).
+
+| Test | People | Result |
+| --- | --- | --- |
+| All 12 timing methods, and two combined rows, on real dates of weddings, offices, awards and first children | 4,081 dated events, birth time recorded | **None of 53 rows held** |
+| Vedic planet of livelihood, and the planet in the 10th house, against profession | 21,159 births | **None of 7 rules held.** Priests could not be tested |
+| Gauquelin's Western claims, planet just risen or at its highest | same | Saturn for scientists and physicians held (26.0% against 21.4% in the check part). Mars, Jupiter and the Moon did not. The claim came from mostly these records, so this is not independent evidence |
+
+So Astra calls its confidence “not shown to work”, on the astrologer page and in chat. This does not test an astrologer's own judgement of a whole chart.
 
 ## Differences found, and what was done
 

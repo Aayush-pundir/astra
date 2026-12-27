@@ -1,4 +1,5 @@
 import { HOUSES, LORD } from './tables';
+import { lifted, swap } from './predict/phala';
 import { CHART_FOR, EXALT, KARAKAS, LORDS, MOOLA, type Lean, type Placement } from './rules';
 import { DAY, NINE, norm, type Graha } from './types';
 import { aspects, houseFrom, sign, varga, type Engine, type Natal } from './vedic';
@@ -30,8 +31,9 @@ export function house(n: Natal, h: number): House | null {
   const add = (side: Reason['side'], text: string, source: string) => reasons.push({ side, text, source });
   add(placement.lean === 'good' ? 'for' : placement.lean === 'hard' ? 'against' : 'note', `${lord}, lord of your ${th(h)} house, is in the ${th(lh)}: ${placement.text}.`, placement.source);
   if (d) add(WORTH[d] > 0 ? 'for' : WORTH[d] < 0 ? 'against' : 'note', `${lord} is ${d === 'own' ? 'in its own sign' : d === 'exalted' || d === 'debilitated' || d === 'moolatrikona' ? d : `in ${/^[aeiou]/.test(d) ? 'an' : 'a'} ${d} sign`}.`, 'BPHS 3, v49-55');
-  for (const g of residents) add(BENEFIC.includes(g) ? 'for' : MALEFIC.includes(g) && ![3, 6, 10, 11].includes(h) ? 'against' : 'note', `${g} sits in this house${MALEFIC.includes(g) && [3, 6, 10, 11].includes(h) ? ', where a hard planet can grow stronger with time' : ''}.`, 'BPHS 7, v36, and 11');
-  for (const g of virtual) add(BENEFIC.includes(g) ? 'for' : MALEFIC.includes(g) ? 'against' : 'note', `${g} aspects this house.`, 'BPHS 26');
+  for (const g of residents) add(BENEFIC.includes(g) || g === lord ? 'for' : MALEFIC.includes(g) && ![3, 6, 10, 11].includes(h) ? 'against' : 'note', `${g} sits in this house${g === lord ? ', its own' : MALEFIC.includes(g) && [3, 6, 10, 11].includes(h) ? ', where a hard planet can grow stronger with time' : ''}.`, g === lord ? 'Phaladeepika 15, v1' : 'BPHS 7, v36, and 11');
+  for (const g of virtual) add(BENEFIC.includes(g) || g === lord ? 'for' : MALEFIC.includes(g) ? 'against' : 'note', g === lord ? `${g} looks at this house, its own.` : `${g} aspects this house.`, g === lord ? 'Phaladeepika 15, v1' : 'BPHS 26');
+  const ex = swap(n, h); if (ex) add(ex.side, `The lords of your ${th(h)} and ${th(ex.other)} houses sit in each other’s signs.`, 'Phaladeepika 6, v32-34'); const cut = lifted(n, lord); if (cut) add('for', `The fall of ${lord} is cancelled.`, 'Phaladeepika 7, v26-30');
   if (joint.some((g) => BENEFIC.includes(g)) && !BENEFIC.includes(lord)) add('for', `${joint.find((g) => BENEFIC.includes(g))} joins or looks at ${lord}, which the text says softens a hard placement.`, 'BPHS 24, v6 and v94');
   if (kd && karaka !== lord) add(WORTH[kd] > 0 ? 'for' : WORTH[kd] < 0 ? 'against' : 'note', `${karaka}, the natural sign of this house, is ${kd === 'own' ? 'in its own sign' : kd === 'exalted' || kd === 'debilitated' || kd === 'moolatrikona' ? kd : `in ${/^[aeiou]/.test(kd) ? 'an' : 'a'} ${kd} sign`}.`, 'BPHS 32, v34');
   if (n.sav) { const b = n.sav[s]; add(b > 30 ? 'for' : b < 25 ? 'against' : 'note', `The sign holds ${b} ashtakavarga points.`, 'BPHS 72, v29'); }
@@ -55,9 +57,9 @@ export function study(e: Engine, n: Natal, subject: Subject, now: number): Study
 export function sureness(e: Engine, n: Natal, chart = 1) {
   const min = n.birth.certainty === 'exact' ? 2 : n.birth.certainty === 'about' ? 15 : null, off = min === null ? null : edges(e, n, min, chart);
   return [
-    { what: 'Calculation', word: 'High', why: 'Planet positions were checked against NASA JPL, within half an arcsecond.' },
+    e.eph.id.startsWith('swiss') ? { what: 'Calculation', word: 'High', why: 'Planet positions were checked against NASA JPL, within half an arcsecond.' } : { what: 'Calculation', word: 'Medium', why: 'The backup engine is running. It is good to about one arcminute.' },
     { what: 'Birth time', word: min === null ? 'Not known' : off!.length ? 'Sensitive' : 'Steady', why: min === null ? 'Without a birth time, houses and rising sign are not used.' : off!.length ? `If the birth time is off by ${min} minutes, this changes: ${off!.join(', ')}.` : `Nothing used here changes if the time is off by ${min} minutes.` },
-    { what: 'Source', word: 'Medium', why: 'One online edition of BPHS was read. It names no translator, and the age of the text is disputed.' },
+    { what: 'Source', word: 'Medium', why: 'BPHS was read in one online edition that names no translator. Phaladeepika and Laghu Parashari were read in old scans. The books do not agree on every point.' },
     { what: 'Rule fit', word: 'Medium', why: 'The rules match your chart, but the text itself says strength can raise or cancel a result.' },
     { what: 'How specific', word: 'Low', why: 'These lines are broad and would fit many people.' },
     { what: 'Proof in your life', word: 'None yet', why: 'Only your own checked forecasts can change this.' },

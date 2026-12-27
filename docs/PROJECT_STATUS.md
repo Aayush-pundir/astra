@@ -10,6 +10,13 @@ The app works on this Mac: kundli, daily reading, 3D sky, timeline, log, journal
 - Phases 45 to 59 were built on 2026-12-27: `/astrologer`, `/timing`, `/birthtime`, `/prashna`, `/muhurta`, `/match`, `/proof`, `/lessons`, and a compass view on Sky. The private claude.ai page was updated to this version the same day, with the user’s yes (commit `2039da0`).
 - The private claude.ai page was updated to the phase 44 version on 2026-12-27, with the user’s yes (commit `6232cd4`).
 
+- All twelve timing methods and seven Vedic profession rules were tested on births with a recorded time on 2026-12-27. None beat chance. The page `/proof`, the astrologer page and the chat rules say so.
+- A public GitHub copy exists since 2026-12-27, at the user’s request: github.com/Aayush-pundir/astra. It is a clean copy without history, briefs or personal details.
+
+- Later on 2026-12-27: period rules and yogas from five classical books, a list of all 118 rules with their sources (`src/engine/registry.ts`), an accuracy audit with repairs ([ACCURACY_AUDIT](ACCURACY_AUDIT.md)), and a simpler Today and navigation.
+
+- The claude.ai page and the public GitHub copy were both updated to this version in the evening of 2026-12-27, with the user’s yes.
+
 ## Known issues
 
 - Chat on this Mac needs the `claude` command to be signed in.

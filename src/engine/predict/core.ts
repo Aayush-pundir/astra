@@ -4,7 +4,7 @@ import { LORD } from '../tables';
 import { DAY, NINE, norm, type Graha } from '../types';
 import { houseFrom, sign, type Engine, type Natal } from '../vedic';
 /** Changes whenever a rule here could give a different answer. Stored with every locked prediction, so old ones stay readable. */
-export const RULES_VERSION = 'rules 1';
+export const RULES_VERSION = 'rules 2';
 
 export const TOPICS = ['career', 'money', 'partner', 'learning', 'home', 'travel', 'family', 'inner'] as const;
 export type Topic = (typeof TOPICS)[number];
@@ -63,8 +63,9 @@ export function periodReasons(n: Natal, g: Graha): Reason[] {
   if (n.asc === null) return []; const asc = sign(n.asc), p = n.planets[g], h = houseFrom(p.sign, asc), d = dignity(g, p.sign, p.lon % 30), owns = LORD.flatMap((l, i) => (l === g ? [houseFrom(i, asc)] : [])), out: Reason[] = [], add = (side: Reason['side'], text: string, source: string) => out.push({ side, text, source });
   if (d === 'exalted' || d === 'moolatrikona' || d === 'own') add('for', `${g} is strong by sign at birth.`, 'BPHS 47'); if (d === 'debilitated' || d === 'unfriendly') add('against', `${g} is weak by sign at birth.`, 'BPHS 47, v6');
   const node = g === 'Rahu' || g === 'Ketu'; if ([6, 8, 12].includes(h) && !(node && h === 6)) add('against', `${g} is in your ${TH(h)} house, one of the three hard ones.`, 'BPHS 47, v6; 48, v7'); else if ([1, 4, 5, 7, 9, 10, 11].includes(h)) add('for', `${g} is in your ${TH(h)} house, an angle, a trine or the house of gains.`, 'BPHS 47; 48, v7'); if (node && [3, 6, 11].includes(h)) add('for', `${g} does well in the ${TH(h)} house.`, 'BPHS 48, v20');
+  const trine = NINE.find((q) => q !== g && n.planets[q].sign === p.sign && LORD.some((l, i) => l === q && [5, 9].includes(houseFrom(i, asc))));
   const kon = owns.some((x) => [1, 5, 9].includes(x)), ken = owns.some((x) => [1, 4, 7, 10].includes(x)); if ((kon && [1, 4, 7, 10].includes(h)) || (ken && [1, 5, 9].includes(h))) add('for', `${g} joins an angle with a trine.`, 'BPHS 48, v12');
-  if (owns.some((x) => [6, 8, 12].includes(x)) && !kon) add('against', `${g} rules a hard house.`, 'BPHS 48, v4-6'); if (owns.some((x) => [3, 6, 11].includes(x))) add('against', `${g} rules the ${TH(owns.find((x) => [3, 6, 11].includes(x))!)} house, whose lords the text calls unfavourable in their periods.`, 'BPHS 48, v18');
+  if (owns.some((x) => x === 6 || x === 12 || (x === 8 && g !== 'Sun' && g !== 'Moon')) && !kon) { if (trine) add('for', `${g} rules a hard house, but stands with ${trine}, lord of a trine, which lifts it.`, 'BPHS 48, v14'); else add('against', `${g} rules a hard house.`, 'BPHS 48, v4-6'); } if (owns.includes(1) && owns.includes(6)) add('note', `${g} rules your 6th house and also your rising sign. Phaladeepika lets the rising sign win; BPHS does not say so.`, 'Phaladeepika 15, v10; BPHS 48, v18'); else if (owns.some((x) => x === 3 || x === 11 || (x === 6 && kon))) add('against', `${g} rules the ${TH(owns.find((x) => x === 3 || x === 11 || (x === 6 && kon))!)} house, whose lords the text calls unfavourable in their periods.`, 'BPHS 48, v18');
   for (const q of NINE) if (q !== g && n.planets[q].sign === p.sign) { if (BEN.includes(q)) add('for', `${q} stands with ${g}.`, 'BPHS 47'); else if (['Mars', 'Saturn'].includes(q)) add('against', `${q} stands with ${g}.`, 'BPHS 47'); } return out;
 }
 export const toneOf = (r: Reason[]): -1 | 0 | 1 => { const a = r.filter((x) => x.side === 'for').length, b = r.filter((x) => x.side === 'against').length; return a > b ? 1 : b > a ? -1 : 0; };

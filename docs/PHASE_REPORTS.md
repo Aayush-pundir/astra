@@ -133,7 +133,7 @@ Words used: **Built** works and is tested in the app. **Partial** has a working 
 | 54 Relationship | Partial | Relationship subject; `/match` only with the other person’s yes | Nothing about the other person is saved |
 | 55 Question chart | Built | `/prashna`: KP, Lilly, Prasna Marga; moment locked; repeats refused | KP yes/no rule is common teaching, not read in a text |
 | 56 Muhurta | Partial | `/muhurta`: times inside free hours, choghadiya, panchang rules | No weddings, Yamaganda, Gulika, property or launch rules |
-| 57 Backtest | Built | `/proof`: locked times, misses, chance, past events, public data test | Needs eight dated events |
+| 57 Backtest | Built | `/proof`: locked times, misses, chance, past events, three public data tests (birth date, birth time, profession) | Needs eight dated events |
 | 58 Adaptive choice | Partial | Methods are dropped only if that helps on later events too | One choice for all subjects, no weights per subject |
 | 59 Master astrologer | Partial | All subjects report, print, links to all tools, chat gets the same facts | Real chat answers are untested: Claude is not signed in on the Mac |
 | Checks, 2026-12-27 | | 233 unit tests and 208 browser tests pass; 26 browser tests are skipped by design at some sizes | |

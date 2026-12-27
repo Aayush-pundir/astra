@@ -11,16 +11,27 @@ import { ctx, RULES_VERSION } from '@/engine/predict/core';
 import { METHODS } from '@/engine/predict/methods';
 import { useApp } from '@/lib/app';
 import PUBLIC from '@/lib/public-test.json';
+import TIMED from '@/lib/timed-test.json';
 import { eventName, guesses, tally, testRange, type Answer, type By } from '@/lib/proof';
 import { methodsOff, pastEvents } from '@/lib/topics';
 const of100 = (x: number) => Math.round(x * 100), word = (r: Row) => (r.n < TEST.minimum ? 'Too few events to say' : r.holds ? 'More often than chance' : r.p < 0.05 && r.hits > r.expected ? 'Could be luck, because many methods were tried' : 'No better than chance'), name = (id: string) => METHODS.find((m) => m.id === id)?.name ?? id;
-/** Totals only, made once by the plan in docs/PUBLIC_TEST_PLAN.md, which was written before any result was seen. No names were kept. */
+/** Totals only, made once by the three plans in docs/PUBLIC_TEST_PLAN*.md, which were written before any result was seen. No names were kept. */
+const KIND: Record<string, string> = { m: 'Weddings', o: 'Public offices', wedding: 'Weddings', office: 'Public offices', award: 'Awards', child: 'First child' };
+interface Counted { rule: string; holds: boolean; check: { seen: number; chance: number } }
+const Counts = ({ title, people, rows, seen }: { title: string; people: number; rows: Counted[]; seen: string }) => <div><h3>{title}</h3><p className="muted small">People: {people.toLocaleString('en-IN')}</p><div className="scroll" tabIndex={0} role="region" aria-label={title}><table><thead><tr>{['Rule', seen, 'Expected by chance', 'In words'].map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((r) => <tr key={r.rule}><th scope="row">{r.rule}</th><td>{r.check.seen}%</td><td>{r.check.chance}%</td><td>{r.holds ? 'Held in both parts' : 'No effect found'}</td></tr>)}</tbody></table></div></div>;
+const Verdict = ({ rows }: { rows: { holds: boolean }[] }) => { const held = rows.filter((r) => r.holds).length; return <p><b>{held === 0 ? 'No effect was found for any rule.' : `${held} of ${rows.length} rules held in both parts of the data.`}</b></p>; };
 export function PublicTest() {
-  const held = PUBLIC.flatMap((k) => k.rows).filter((r) => r.holds).length, all = PUBLIC.flatMap((k) => k.rows).length;
-  return <Plate title="Tested on public records" kind="astronomy"><p>Do rules that need only a birth date point at real event dates more often than chance? Astra checked this on dated weddings and public offices from Wikidata.</p>
-    <p><b>{held === 0 ? 'No effect was found for any rule.' : `${held} of ${all} rules held in both parts of the data.`}</b></p>
-    <details><summary>See the numbers</summary>{PUBLIC.map((k) => <div key={k.kind}><h3>{k.kind === 'm' ? 'Weddings' : 'Public offices'}</h3><p className="muted small">People: {k.people.toLocaleString('en-IN')}</p><div className="scroll" tabIndex={0} role="region" aria-label={k.kind === 'm' ? 'Weddings' : 'Public offices'}><table><thead><tr>{['Rule', 'True at the event', 'Expected by chance', 'In words'].map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{k.rows.map((r) => <tr key={r.rule}><th scope="row">{r.rule}</th><td>{r.check.seen}%</td><td>{r.check.chance}%</td><td>{r.holds ? 'Held in both parts' : 'No effect found'}</td></tr>)}</tbody></table></div></div>)}<p className="muted small">The table shows the second part, kept aside until the end.</p></details>
-    <p className="muted small">The plan was fixed before the results were seen. These are well-known people only. Without birth times, the rising sign, houses and dashas could not be tested.</p></Plate>;
+  const at = 'True at the event', timed = TIMED.timed.flatMap((k) => k.rows);
+  return <Plate title="Tested on public records" kind="astronomy">
+    <h3>Rules that use the birth time</h3><p>Do the rising sign, houses and dashas point at real event dates more often than chance? Astra checked all its methods on people whose birth time was recorded.</p>
+    <Verdict rows={timed} /><details><summary>See the numbers, with birth time</summary>{TIMED.timed.map((k) => <Counts key={k.kind} title={KIND[k.kind]} people={k.people} rows={k.rows} seen={at} />)}</details>
+    <h3>Rules that use only the birth date</h3><p>Do rules that need only a birth date point at real event dates more often than chance? Astra checked this on dated weddings and public offices from Wikidata.</p>
+    <Verdict rows={PUBLIC.flatMap((k) => k.rows)} /><details><summary>See the numbers, birth date only</summary>{PUBLIC.map((k) => <Counts key={k.kind} title={KIND[k.kind]} people={k.people} rows={k.rows} seen={at} />)}</details>
+    <h3>Profession in the birth chart</h3><p>Does the planet a tradition gives to a profession stand out in the charts of people who had it?</p>
+    <p><b>No Vedic rule did better than chance.</b> One Western claim held: Saturn just risen or at its highest for scientists and physicians. The claim was first made from mostly these same records, so this is not separate proof.</p>
+    <details><summary>See the numbers, profession</summary><Counts title="Professions" people={TIMED.natal.people} rows={TIMED.natal.rows} seen="True for this group" /></details>
+    <p>So read the dates in Astra as what a tradition says, not as a forecast that has been shown to work. Do not base a big decision on them.</p>
+    <p className="muted small">The tables show the second part, kept aside until the end. The plans were fixed before the results were seen. These are well-known people only. Effects smaller than about 5 in 100 could be missed, and for weddings about 9 in 100. Money, home, travel and learning were not tested. An astrologer’s own judgement of a whole chart was not tested. Birth times: Open Gauquelin Database, CC BY-SA 4.0. Events: Wikidata.</p></Plate>;
 }
 function Rows({ t, label }: { t: Tested; label: string }) {
   return <div className="scroll" tabIndex={0} role="region" aria-label={label}><table><thead><tr>{['Method', 'Events', 'Pointed at them', 'Expected by chance', 'In words'].map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{t.rows.map((r) => <tr key={r.id}><th scope="row">{r.name}</th><td>{r.n}</td><td>{r.hits}</td><td>{r.expected.toFixed(1)}</td><td>{word(r)}</td></tr>)}</tbody></table></div>;

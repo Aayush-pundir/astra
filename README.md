@@ -15,7 +15,7 @@ A private daily companion: your sky, your kundli and a record of your life. It s
 
 ## Does astrology work?
 
-Astra tests itself. Seven rules that need only a birth date were checked on 277,390 people from Wikidata with a dated wedding or public office. **No rule did better than chance.** The plan was written before the results were seen: [plan](docs/PUBLIC_TEST_PLAN.md), [results](docs/ACCURACY_REPORT.md). Rules that need a birth time could not be tested this way. Treat every reading as tradition, not as fact, and never as medical, legal or money advice.
+Astra tests itself. Seven rules that need only a birth date were checked on 277,390 people from Wikidata with a dated wedding or public office. **No rule did better than chance.** The plan was written before the results were seen: [plan](docs/PUBLIC_TEST_PLAN.md), [results](docs/ACCURACY_REPORT.md). All twelve timing methods and seven Vedic profession rules were then checked on births with a recorded time (4,081 dated events; 21,159 births for the profession rules). None held either: [timing plan](docs/PUBLIC_TEST_PLAN_TIMED.md), [profession plan](docs/PUBLIC_TEST_PLAN_NATAL.md). The rules in use, their sources and the known gaps are in the [accuracy audit](docs/ACCURACY_AUDIT.md). Treat every reading as tradition, not as fact, and never as medical, legal or money advice.
 
 ## Open it
 
